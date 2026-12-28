@@ -34,8 +34,10 @@
       }
     }
   </script>
-  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/9187/9187604.png" type="image/png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%230e7a68'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-size='26' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EHR%3C/text%3E%3C/svg%3E" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css?v=20261108-single">
+  <link rel="stylesheet" href="css/redesign.css?v=20261228">
+  <meta name="theme-color" content="#1e1b4b">
 
 
 </head>
@@ -45,8 +47,7 @@
 
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[100] focus:bg-white focus:text-virginia-800 focus:px-4 focus:py-3 focus:rounded-lg focus:shadow-lg">تخطي إلى المحتوى الرئيسي</a>
 
-  <div id="login-screen" class="min-h-screen flex items-center justify-center relative bg-cover bg-center"
-    style="background-image: url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+  <div id="login-screen" class="min-h-screen flex items-center justify-center relative bg-cover bg-center">
     <div class="absolute inset-0 bg-virginia-900/80 backdrop-blur-sm z-0"></div>
 
     <div
@@ -54,7 +55,7 @@
 
       <div class="bg-gradient-to-r from-virginia-900 to-virginia-700 p-8 text-center text-white relative">
         <div class="absolute top-0 right-0 p-4 opacity-10 text-6xl">🌍</div>
-        <img src="https://cdn-icons-png.flaticon.com/512/9187/9187604.png" alt="Logo" class="h-16 w-auto mx-auto mb-3 drop-shadow-lg bg-white rounded-full p-1">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%230e7a68'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-size='26' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EHR%3C/text%3E%3C/svg%3E" alt="Logo" class="h-16 w-auto mx-auto mb-3 drop-shadow-lg bg-white rounded-full p-1">
         <h2 class="text-2xl font-bold tracking-wide">Smart HR System</h2>
         <p class="text-virginia-100 text-sm mt-1">نظام إدارة الموارد البشرية المتكامل</p>
       </div>
@@ -117,7 +118,7 @@
       <div class="p-6 text-center border-b border-[#2d3a24]">
         <div
           class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-3 border border-white/20">
-          <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Logo" class="h-10 w-auto">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%230e7a68'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-size='26' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EHR%3C/text%3E%3C/svg%3E" alt="Logo" class="h-10 w-auto">
         </div>
         <h1 class="text-sm font-bold tracking-wide text-white app-title-display">Smart HR System</h1>
       </div>
@@ -788,7 +789,15 @@
         if (view === 'penalties' && typeof loadViolationTypes === 'function') loadViolationTypes();
         if (view === 'interview') {
             const frame = document.getElementById('masar-frame');
-            if (frame && frame.contentWindow) frame.contentWindow.postMessage({ type: 'masar-refresh' }, location.origin);
+            if (frame && frame.contentWindow) {
+                const theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+                const sendToMasar = () => {
+                    frame.contentWindow.postMessage({ type: 'masar-theme', theme }, location.origin);
+                    frame.contentWindow.postMessage({ type: 'masar-refresh' }, location.origin);
+                };
+                sendToMasar();
+                frame.addEventListener('load', sendToMasar, { once: true });
+            }
         }
         
         closeSidebarOnMobile();
@@ -1009,6 +1018,8 @@
         localStorage.setItem('theme', isDark ? 'dark' : 'light');
         const icon = document.getElementById('dark-icon');
         if(icon) icon.innerText = isDark ? "☀️" : "🌙";
+        const mf = document.getElementById('masar-frame');
+        if (mf && mf.contentWindow) mf.contentWindow.postMessage({ type: 'masar-theme', theme: isDark ? 'dark' : 'light' }, location.origin);
         // Rebuild charts so their labels and grid lines match the active theme.
         if (typeof renderDashboard === 'function' && typeof allData !== 'undefined' && allData.length) {
             renderDashboard();

@@ -1,0 +1,110 @@
+/* ============================================================
+   Smart HR + Masar — unified redesign layer (2026)
+   Identity: deep indigo → teal gradient (bridges HR indigo and
+   Masar teal), warm amber accent, Cairo/IBM Plex Sans Arabic.
+   Presentation only: no DOM hooks, ids, or logic changed.
+   ============================================================ */
+:root{
+  --color-primary-50:#eef2ff; --color-primary-100:#e0e7ff; --color-primary-200:#c7d2fe;
+  --color-primary-300:#a5b4fc; --color-primary-400:#818cf8; --color-primary-500:#6366f1;
+  --color-primary-600:#4f46e5; --color-primary-700:#4338ca; --color-primary-800:#3730a3;
+  --color-primary-900:#1e1b4b;
+  --brand-grad:linear-gradient(120deg,#312e81 0%,#4f46e5 52%,#0e7a68 130%);
+  --brand-grad-soft:linear-gradient(120deg,rgba(79,70,229,.12),rgba(14,122,104,.12));
+  --accent:#d97706; --accent-soft:#fef3c7;
+  --ink:#141b2e; --ink-soft:#5b6b82; --canvas:#eef1f7; --line:#dde3ee;
+  --radius-sm:.7rem; --radius-md:1rem; --radius-lg:1.35rem;
+  --shadow-sm:0 1px 2px rgba(20,27,46,.05),0 10px 28px -14px rgba(20,27,46,.16);
+  --shadow-md:0 2px 6px rgba(20,27,46,.06),0 24px 48px -18px rgba(49,46,129,.28);
+  --sidebar-width:284px;
+}
+html{scrollbar-color:#a5b4fc transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:linear-gradient(#818cf8,#0e7a68);border-radius:99px;border:2px solid transparent;background-clip:content-box}
+::selection{background:#c7d2fe;color:#1e1b4b}
+body{background:var(--canvas)}
+
+/* ---------- Login: full-bleed gradient, no external imagery ---------- */
+#login-screen{background:radial-gradient(60rem 34rem at 85% -10%,rgba(14,122,104,.55),transparent 60%),radial-gradient(50rem 30rem at 0% 110%,rgba(99,102,241,.6),transparent 60%),linear-gradient(150deg,#0b1026,#1e1b4b 55%,#0b3d34)!important}
+#login-screen>div:nth-child(2){border-radius:1.75rem;box-shadow:0 40px 100px -20px rgba(2,6,23,.65)}
+#login-screen>div:nth-child(2)>div:first-child{background:var(--brand-grad);position:relative;overflow:hidden!important}
+#login-screen #btnLogin{background:var(--brand-grad)!important;border-radius:.9rem;transition:transform .18s ease,box-shadow .18s ease}
+#login-screen #btnLogin:hover{transform:translateY(-1px);box-shadow:0 18px 32px -10px rgba(79,70,229,.55)}
+#login-screen input{border-radius:.85rem}
+#login-screen input:focus{border-color:#6366f1;box-shadow:0 0 0 4px rgba(99,102,241,.16)}
+
+/* ---------- Sidebar ---------- */
+#main-sidebar{background:linear-gradient(180deg,#0d1230 0%,#171238 55%,#0a2e29 135%)!important}
+#main-sidebar>div:first-child{background:transparent;border-bottom:1px solid rgba(255,255,255,.09)}
+#main-sidebar>div:first-child>div{background:var(--brand-grad);border:1px solid rgba(255,255,255,.35);box-shadow:0 12px 26px -8px rgba(79,70,229,.65);border-radius:1.1rem}
+#main-sidebar nav button{border-radius:.85rem;position:relative}
+#main-sidebar nav button:hover{background:rgba(255,255,255,.08);transform:translateX(-3px)}
+#main-sidebar nav button.bg-virginia-700,#main-sidebar nav button[aria-current='page']{
+  background:var(--brand-grad)!important;box-shadow:0 12px 24px -8px rgba(79,70,229,.6);color:#fff!important}
+#main-sidebar nav button.bg-virginia-700::before,#main-sidebar nav button[aria-current='page']::before{
+  content:'';position:absolute;inset-inline-start:-10px;top:22%;height:56%;width:4px;border-radius:99px;background:linear-gradient(#f59e0b,#0e7a68)}
+#main-sidebar nav button>span:first-child{display:grid;place-items:center;width:34px;height:34px;border-radius:.65rem;background:rgba(255,255,255,.08);font-size:1rem;flex:none}
+#main-sidebar nav button.bg-virginia-700>span:first-child{background:rgba(255,255,255,.2)}
+
+/* ---------- Header & canvas ---------- */
+#main-app main>header{height:72px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--line)}
+#main-app main>header #page-title{font-size:1.12rem;font-weight:800;background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#main-app main>.flex-1{background:radial-gradient(44rem 20rem at 100% 0,rgba(99,102,241,.1),transparent 60%),radial-gradient(36rem 18rem at 0 100%,rgba(14,122,104,.08),transparent 60%),var(--canvas)}
+
+/* ---------- Cards, KPI, tables, forms ---------- */
+#main-app .bg-white{border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+#main-app .rounded-lg,#main-app .rounded-xl,#main-app .rounded-2xl{border-radius:var(--radius-lg)}
+#view-dashboard .bg-white,#view-docs .grid>div{transition:transform .2s ease,box-shadow .2s ease}
+#view-dashboard .bg-white:hover,#view-docs .grid>div:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+#main-app table thead{background:var(--brand-grad-soft)!important}
+#main-app table th{font-weight:800;color:#3730a3;padding-block:.85rem}
+#main-app table tbody tr:nth-child(even){background:rgba(238,242,255,.45)}
+#main-app table tbody tr:hover{background:rgba(224,231,255,.65)}
+#main-app input:not([type='checkbox']):not([type='radio']),#main-app select,#main-app textarea{border-radius:.8rem;background:#fbfcfe}
+#main-app input:focus,#main-app select:focus,#main-app textarea:focus{border-color:#6366f1;box-shadow:0 0 0 4px rgba(99,102,241,.15)}
+#main-app button{transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+#main-app button:active{transform:scale(.98)}
+#main-app .bg-virginia-600,#main-app .bg-virginia-700{background:var(--brand-grad)}
+#main-app .bg-virginia-600:hover,#main-app .bg-virginia-700:hover{box-shadow:0 12px 24px -10px rgba(79,70,229,.55)}
+#view-dashboard::before,#view-employees::before,#view-penalties::before,#view-leaves::before{
+  background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.65rem}
+
+/* ---------- Modals, alerts, loader ---------- */
+#alert-dropdown{border-radius:1.1rem;box-shadow:var(--shadow-md);overflow:hidden}
+#user-modal>div,#settings-modal>div{border-radius:1.4rem;box-shadow:var(--shadow-md)}
+#loader{background:rgba(238,241,247,.92)!important;backdrop-filter:blur(8px)}
+#masar-frame{border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);border:1px solid var(--line);background:#fff}
+.animate-fade-in{animation:hrFade .35s ease both}
+@keyframes hrFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- Dark ---------- */
+.dark #main-app main>.flex-1{background:radial-gradient(44rem 20rem at 100% 0,rgba(99,102,241,.16),transparent 60%),#0b1120}
+.dark #main-app main>header{background:rgba(13,18,38,.85)}
+.dark #main-app table thead{background:rgba(79,70,229,.18)}
+.dark #main-app table th{color:#c7d2fe}
+.dark #main-app table tbody tr:nth-child(even){background:rgba(255,255,255,.03)}
+.dark #main-app table tbody tr:hover{background:rgba(99,102,241,.14)}
+.dark #masar-frame{background:#101828;border-color:#26314d}
+.dark #loader{background:rgba(11,17,32,.92)!important}
+
+/* ---------- Mobile: drawer + comfortable targets ---------- */
+@media (max-width:767px){
+  #main-app main>header{height:64px;padding-inline:1rem}
+  #main-app main>.flex-1{padding:1rem;padding-bottom:max(1.25rem,env(safe-area-inset-bottom))}
+  #main-sidebar{width:min(86vw,320px);box-shadow:-24px 0 60px rgba(2,6,23,.45)}
+  #login-screen{padding:.75rem}
+  #view-dashboard::before,#view-employees::before,#view-penalties::before,#view-leaves::before{font-size:1.35rem}
+  #main-app table th,#main-app table td{padding-inline:.65rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .animate-fade-in{animation:none}
+  #main-sidebar nav button:hover,#view-dashboard .bg-white:hover{transform:none}
+}
+
+#main-app main>header #page-title{color:transparent!important}
+.dark #main-app main>header #page-title{color:transparent!important}
+#employee-portal .bg-white{border:1px solid var(--line);box-shadow:var(--shadow-sm);border-radius:var(--radius-lg)}
+@media print,(forced-colors:active){
+  #view-dashboard::before,#view-employees::before,#view-penalties::before,#view-leaves::before,
+  #main-app main>header #page-title{background:none;color:var(--ink)!important}
+}

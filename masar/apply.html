@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>مسار – منصة التوظيف</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#eef2f1; --surface:#ffffff; --surface2:#f4f7f6; --ink:#14201d; --muted:#5d6f6a;
@@ -349,6 +350,31 @@
   .check-item input{width:19px;height:19px;flex:none}
   .bar-row{display:grid;grid-template-columns:150px 1fr 92px;gap:10px;align-items:center;padding:5px 0;font-size:14px}
   @media (max-width:560px){.bar-row{grid-template-columns:104px 1fr 78px}}
+
+  /* Unified identity with Smart HR (indigo→teal) */
+  :root{--bg:#eef1f7;--surface:#ffffff;--surface2:#f3f5fb;--ink:#141b2e;--muted:#5b6b82;--line:#dde3ee;--brand:#4338ca;--brand2:#0e7a68;--brand-ink:#ffffff;--accent:#d97706;--accent-soft:#fdf3e0;--danger:#b3372f;--danger-soft:#fdecea;--ok:#177245;--ok-soft:#e6f4ec;--warn:#9a6a0a;--warn-soft:#fdf3e0;--info:#1d5fa8;--info-soft:#e8f1fb;--violet:#6b4fa1;--violet-soft:#f0eaf8;--shadow:0 1px 2px rgba(20,27,46,.05),0 14px 34px -16px rgba(49,46,129,.25);--radius:16px;color-scheme:light}
+  @media (prefers-color-scheme: dark){:root:not([data-theme]){--bg:#0b1120;--surface:#141c30;--surface2:#1a2440;--ink:#e8ecf6;--muted:#9aa8c2;--line:#26314d;--brand:#818cf8;--brand2:#2dd4bf;--brand-ink:#0b1120;--accent:#e0a83e;--accent-soft:#33290f;--danger:#e07a72;--danger-soft:#3a1d1a;--ok:#5cc98d;--ok-soft:#14301f;--warn:#e5b95c;--warn-soft:#33290f;--info:#7db3e8;--info-soft:#16293f;--violet:#b79ae0;--violet-soft:#2a2140;--shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -16px rgba(0,0,0,.6);--radius:16px;color-scheme:dark}}
+  html[data-theme="light"]{--bg:#eef1f7;--surface:#ffffff;--surface2:#f3f5fb;--ink:#141b2e;--muted:#5b6b82;--line:#dde3ee;--brand:#4338ca;--brand2:#0e7a68;--brand-ink:#ffffff;--accent:#d97706;--accent-soft:#fdf3e0;--danger:#b3372f;--danger-soft:#fdecea;--ok:#177245;--ok-soft:#e6f4ec;--warn:#9a6a0a;--warn-soft:#fdf3e0;--info:#1d5fa8;--info-soft:#e8f1fb;--violet:#6b4fa1;--violet-soft:#f0eaf8;--shadow:0 1px 2px rgba(20,27,46,.05),0 14px 34px -16px rgba(49,46,129,.25);--radius:16px;color-scheme:light}
+  html[data-theme="dark"]{--bg:#0b1120;--surface:#141c30;--surface2:#1a2440;--ink:#e8ecf6;--muted:#9aa8c2;--line:#26314d;--brand:#818cf8;--brand2:#2dd4bf;--brand-ink:#0b1120;--accent:#e0a83e;--accent-soft:#33290f;--danger:#e07a72;--danger-soft:#3a1d1a;--ok:#5cc98d;--ok-soft:#14301f;--warn:#e5b95c;--warn-soft:#33290f;--info:#7db3e8;--info-soft:#16293f;--violet:#b79ae0;--violet-soft:#2a2140;--shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -16px rgba(0,0,0,.6);--radius:16px;color-scheme:dark}
+  body{font-family:"IBM Plex Sans Arabic","Cairo","Segoe UI",Tahoma,sans-serif;
+    background:radial-gradient(44rem 20rem at 100% 0,rgba(99,102,241,.12),transparent 60%),radial-gradient(36rem 18rem at 0 100%,rgba(14,122,104,.1),transparent 60%),var(--bg)}
+  .appbar{background:linear-gradient(120deg,#312e81,#4f46e5 52%,#0e7a68 130%)}
+  .brand-mark{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:12px}
+  .tab[aria-selected="true"]{background:linear-gradient(120deg,#4338ca,#0e7a68);border-color:transparent;color:#fff}
+  .btn{border-radius:12px;transition:transform .15s ease,box-shadow .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:linear-gradient(120deg,#4338ca,#0e7a68);border-color:transparent;color:#fff}
+  .btn.primary:hover{box-shadow:0 12px 24px -10px rgba(79,70,229,.55);color:#fff}
+  .panel{border-radius:18px}
+  .kpi{border-radius:18px;transition:transform .2s ease,box-shadow .2s ease}
+  .kpi:hover{transform:translateY(-3px)}
+  .kpi .num{background:linear-gradient(120deg,#4338ca,#0e7a68);-webkit-background-clip:text;background-clip:text;color:transparent}
+  html[data-theme="dark"] .kpi .num{background:linear-gradient(120deg,#a5b4fc,#2dd4bf);-webkit-background-clip:text;background-clip:text}
+  @media (prefers-color-scheme: dark){:root:not([data-theme]) .kpi .num{background:linear-gradient(120deg,#a5b4fc,#2dd4bf);-webkit-background-clip:text;background-clip:text}}
+  input,select,textarea{border-radius:12px}
+  input:focus,select:focus,textarea:focus{border-color:#6366f1;box-shadow:0 0 0 4px rgba(99,102,241,.15);outline:none}
+  @media print,(forced-colors:active){.kpi .num{background:none;color:var(--ink)}}
+  @media (prefers-reduced-motion:reduce){.kpi:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -2404,6 +2430,9 @@ function route(){
 }
 window.addEventListener("hashchange", route);
 window.addEventListener("message", function(ev){
+  if(ev.origin === location.origin && ev.data && ev.data.type === "masar-theme"){
+    document.documentElement.dataset.theme = ev.data.theme === "dark" ? "dark" : "light";
+  }
   if(ev.origin === location.origin && ev.data && ev.data.type === "masar-refresh" && state.loggedIn){
     reloadAdmin().then(function(res){ if(res.ok) renderDashboard(); });
   }
