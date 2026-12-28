@@ -122,17 +122,17 @@ function renderApplicants(data) {
 
       actionButtons = `
         <div class="flex justify-center items-center gap-2">
-          <button onclick="changeStatus('${encodeURIComponent(String(app.id))}', 'Hired')" title="تعيين رسمي" class="p-1 bg-green-100 text-green-700 rounded hover:bg-green-200 transition border border-green-200">
+          <button onclick="changeStatus('${encodeURIComponent(String(app.id)).replace(/'/g, '%27')}', 'Hired')" title="تعيين رسمي" class="p-1 bg-green-100 text-green-700 rounded hover:bg-green-200 transition border border-green-200">
             ✅ تعيين
           </button>
-          <button onclick="changeStatus('${encodeURIComponent(String(app.id))}', 'Rejected')" title="رفض نهائي" class="p-1 bg-red-100 text-red-700 rounded hover:bg-red-200 transition border border-red-200">
+          <button onclick="changeStatus('${encodeURIComponent(String(app.id)).replace(/'/g, '%27')}', 'Rejected')" title="رفض نهائي" class="p-1 bg-red-100 text-red-700 rounded hover:bg-red-200 transition border border-red-200">
             ❌ رفض
           </button>
         </div>
       `;
     } else {
       actionButtons = `
-        <button onclick="startEvaluation('${encodeURIComponent(String(app.id))}', '${encodeURIComponent(String(app.name))}')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs hover:bg-blue-700 shadow">
+        <button onclick="startEvaluation('${encodeURIComponent(String(app.id)).replace(/'/g, '%27')}', '${encodeURIComponent(String(app.name)).replace(/'/g, '%27')}')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs hover:bg-blue-700 shadow">
           بدء المقابلة
         </button>
       `;
@@ -283,4 +283,26 @@ function submitEvaluation(e) {
       }
     })
     .saveEvaluationResult(evalData);
+}
+
+// ===== دمج «مسار»: تبويبا منصة التوظيف (مسار / أرشيف S.T.A.R) =====
+function showRecruitmentTab(tab) {
+  var masarPanel = document.getElementById('recruit-panel-masar');
+  var starPanel = document.getElementById('recruit-panel-star');
+  var masarBtn = document.getElementById('recruit-tab-masar');
+  var starBtn = document.getElementById('recruit-tab-star');
+  if (!masarPanel || !starPanel) return;
+  var showMasar = tab !== 'star';
+  masarPanel.classList.toggle('hidden', !showMasar);
+  starPanel.classList.toggle('hidden', showMasar);
+  if (masarBtn) {
+    masarBtn.setAttribute('aria-selected', String(showMasar));
+    masarBtn.className = 'px-4 py-2 rounded-lg font-bold shadow transition ' +
+      (showMasar ? 'bg-virginia-600 text-white' : 'bg-white text-gray-700 border border-gray-300');
+  }
+  if (starBtn) {
+    starBtn.setAttribute('aria-selected', String(!showMasar));
+    starBtn.className = 'px-4 py-2 rounded-lg font-bold shadow transition ' +
+      (!showMasar ? 'bg-virginia-600 text-white' : 'bg-white text-gray-700 border border-gray-300');
+  }
 }
