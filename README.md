@@ -7,7 +7,7 @@ Arabic RTL HR management workspace built with HTML, Tailwind utility classes, va
 - Employee records
 - Leave requests and approvals
 - Penalties and violations
-- Recruitment and S.T.A.R. interview evaluation
+- Recruitment: Masar platform (jobs, pipeline, scorecards, analytics, public apply page) with the legacy S.T.A.R. module kept as an archive tab — see `MASAR_MERGE_AR.md`
 - Company forms and documents
 - User accounts and permissions
 - AI assistant (OpenRouter)

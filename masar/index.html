@@ -1,0 +1,2413 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>مسار – منصة التوظيف</title>
+<style>
+  :root{
+    --bg:#eef2f1; --surface:#ffffff; --surface2:#f4f7f6; --ink:#14201d; --muted:#5d6f6a;
+    --line:#d9e2df; --brand:#0b5e52; --brand2:#0e7a68; --brand-ink:#ffffff;
+    --accent:#c98a1b; --accent-soft:#fdf3e0; --danger:#b3372f; --danger-soft:#fdecea;
+    --ok:#177245; --ok-soft:#e6f4ec; --warn:#9a6a0a; --warn-soft:#fdf3e0;
+    --info:#1d5fa8; --info-soft:#e8f1fb; --violet:#6b4fa1; --violet-soft:#f0eaf8;
+    --shadow:0 1px 2px rgba(16,40,34,.06),0 8px 24px -12px rgba(16,40,34,.18);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1512; --surface:#16211d; --surface2:#1b2924; --ink:#e8f0ed; --muted:#9db3ac;
+      --line:#2a3a34; --brand:#12836f; --brand2:#17a086; --brand-ink:#ffffff;
+      --accent:#e0a83e; --accent-soft:#33290f; --danger:#e07a72; --danger-soft:#3a1d1a;
+      --ok:#5cc98d; --ok-soft:#14301f; --warn:#e5b95c; --warn-soft:#33290f;
+      --info:#7db3e8; --info-soft:#16293f; --violet:#b79ae0; --violet-soft:#2a2140;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Helvetica Neue",Arial,sans-serif;
+    font-size:16px; line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3{line-height:1.35;margin:0}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  a{color:var(--brand2)}
+  .hidden{display:none !important}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 16px 48px}
+
+  /* ---------- App bar ---------- */
+  .appbar{
+    position:sticky;top:0;z-index:40;background:var(--brand);color:#fff;
+    box-shadow:0 2px 10px rgba(0,0,0,.18);
+  }
+  .appbar-in{max-width:1280px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand-mark{
+    width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.16);
+    display:grid;place-items:center;font-weight:800;font-size:20px;flex:none;
+  }
+  .brand-name{font-weight:800;font-size:18px;white-space:nowrap}
+  .brand-sub{font-size:12px;opacity:.85;white-space:nowrap}
+  .appbar-actions{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .demo-badge{
+    background:var(--accent);color:#241a02;font-weight:800;font-size:12px;
+    padding:4px 10px;border-radius:999px;white-space:nowrap;
+  }
+  .bar-btn{
+    background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);
+    border-radius:10px;padding:8px 14px;min-height:40px;font-weight:700;font-size:14px;
+  }
+  .bar-btn:hover{background:rgba(255,255,255,.26)}
+  .bar-btn.solid{background:#fff;color:var(--brand);border-color:#fff}
+
+  /* ---------- Tabs ---------- */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0 4px}
+  .tab{
+    border:1px solid var(--line);background:var(--surface);color:var(--muted);
+    border-radius:999px;padding:9px 18px;min-height:42px;font-weight:700;font-size:15px;
+  }
+  .tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .tab .count{
+    display:inline-block;min-width:22px;text-align:center;border-radius:999px;
+    background:var(--surface2);color:var(--muted);font-size:12px;padding:0 6px;margin-inline-start:6px;
+  }
+  .tab[aria-selected="true"] .count{background:rgba(255,255,255,.25);color:#fff}
+
+  /* ---------- Generic ---------- */
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+  .panel h2{font-size:18px;margin-bottom:4px}
+  .panel .sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+  .section-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 12px}
+  .section-head h2{font-size:20px}
+  .section-head .spacer{flex:1}
+  .btn{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:10px;padding:9px 16px;min-height:42px;font-weight:700;font-size:14px;
+    display:inline-flex;align-items:center;gap:7px;justify-content:center;text-decoration:none;
+  }
+  .btn:hover{border-color:var(--brand2);color:var(--brand2)}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.primary:hover{background:var(--brand2);color:#fff}
+  .btn.danger{background:var(--danger-soft);border-color:transparent;color:var(--danger)}
+  .btn.wa{background:#1faa55;border-color:#1faa55;color:#fff}
+  .btn.wa:hover{background:#178a44;color:#fff}
+  .btn.small{padding:6px 12px;min-height:38px;font-size:13px}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .muted{color:var(--muted)}
+  .small-text{font-size:13px}
+  .empty{
+    text-align:center;color:var(--muted);padding:36px 16px;border:1.5px dashed var(--line);
+    border-radius:var(--radius);background:var(--surface);
+  }
+  .empty strong{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;
+    padding:3px 10px;border-radius:999px;background:var(--surface2);color:var(--muted);white-space:nowrap;
+  }
+  .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+  .badge.st-new{background:var(--info-soft);color:var(--info)}
+  .badge.st-contacted,.badge.st-replied{background:var(--violet-soft);color:var(--violet)}
+  .badge.st-no_reply,.badge.st-no_show{background:var(--warn-soft);color:var(--warn)}
+  .badge.st-interview_scheduled{background:var(--accent-soft);color:var(--warn)}
+  .badge.st-interview_attended,.badge.st-evaluated{background:var(--info-soft);color:var(--info)}
+  .badge.st-offer_sent{background:var(--violet-soft);color:var(--violet)}
+  .badge.st-offer_accepted,.badge.st-hired{background:var(--ok-soft);color:var(--ok)}
+  .badge.st-offer_rejected,.badge.st-rejected{background:var(--danger-soft);color:var(--danger)}
+  .badge.st-withdrawn{background:var(--surface2);color:var(--muted)}
+  .badge.job-open{background:var(--ok-soft);color:var(--ok)}
+  .badge.job-paused{background:var(--warn-soft);color:var(--warn)}
+  .badge.job-closed{background:var(--surface2);color:var(--muted)}
+  .badge.offer-accepted{background:var(--ok-soft);color:var(--ok)}
+  .badge.offer-rejected,.badge.offer-expired{background:var(--danger-soft);color:var(--danger)}
+  .badge.offer-sent{background:var(--violet-soft);color:var(--violet)}
+
+  /* ---------- KPI / funnel / alerts ---------- */
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;margin-top:16px}
+  .kpi{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:14px 16px;text-align:start;width:100%;
+  }
+  button.kpi:hover{border-color:var(--brand2)}
+  .kpi .num{font-size:30px;font-weight:800;line-height:1.15;color:var(--brand)}
+  @media (prefers-color-scheme: dark){.kpi .num{color:var(--brand2)}}
+  .kpi .lbl{font-weight:700;font-size:14px}
+  .kpi .hint{color:var(--muted);font-size:12px}
+  .kpi.alert-num .num{color:var(--warn)}
+  .kpi.bad-num .num{color:var(--danger)}
+  .kpi.good-num .num{color:var(--ok)}
+  .cols-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  @media (max-width:860px){.cols-2{grid-template-columns:1fr}}
+  .funnel-row{display:grid;grid-template-columns:128px 1fr 36px;align-items:center;gap:10px;padding:4px 0;font-size:14px}
+  .funnel-track{height:14px;background:var(--surface2);border-radius:7px;overflow:hidden}
+  .funnel-fill{height:100%;background:var(--brand2);border-radius:7px;min-width:0;transition:width .4s}
+  .funnel-row .n{font-weight:800;text-align:end}
+  .alert-item{
+    display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;
+    background:var(--surface2);margin-bottom:8px;width:100%;text-align:start;border:1px solid transparent;
+  }
+  button.alert-item:hover{border-color:var(--brand2)}
+  .alert-ico{font-size:18px;line-height:1.4;flex:none}
+  .alert-item .who{font-weight:700}
+  .alert-item .when{color:var(--muted);font-size:13px}
+  .progress-row{padding:10px 0;border-bottom:1px solid var(--line)}
+  .progress-row:last-child{border-bottom:none}
+  .progress-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+  .progress-track{height:10px;background:var(--surface2);border-radius:5px;overflow:hidden;margin-top:6px}
+  .progress-fill{height:100%;background:var(--ok);border-radius:5px}
+
+  /* ---------- Cards / lists ---------- */
+  .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+  @media (max-width:420px){.cards-grid{grid-template-columns:1fr}}
+  .job-card,.cand-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:8px;
+  }
+  .job-card h3,.cand-card h3{font-size:17px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:13.5px}
+  .meta b{color:var(--ink)}
+  .card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+  .salary{font-weight:800;color:var(--brand)}
+  @media (prefers-color-scheme: dark){.salary{color:var(--brand2)}}
+  .cand-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .avatar{
+    width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;flex:none;
+    display:grid;place-items:center;font-weight:800;font-size:17px;
+  }
+  .cand-head{display:flex;gap:10px;align-items:center;min-width:0}
+  .stars{color:var(--accent);letter-spacing:2px;font-size:14px;white-space:nowrap}
+  .stars .off{color:var(--line)}
+
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:16px 0}
+  .toolbar .grow{flex:1 1 220px}
+  .field{display:flex;flex-direction:column;gap:5px}
+  .field label{font-weight:700;font-size:14px}
+  .field .req{color:var(--danger)}
+  .field .help{color:var(--muted);font-size:12.5px;font-weight:400}
+  input[type="text"],input[type="tel"],input[type="email"],input[type="number"],
+  input[type="date"],input[type="datetime-local"],input[type="password"],
+  input[type="url"],input[type="search"],select,textarea{
+    border:1px solid var(--line);border-radius:10px;background:var(--surface);
+    padding:10px 12px;min-height:44px;width:100%;font-size:15px;
+  }
+  textarea{min-height:76px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--brand2);outline-offset:1px;border-color:var(--brand2)}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form-grid .full{grid-column:1/-1}
+  @media (max-width:640px){.form-grid{grid-template-columns:1fr}}
+  .form-section{font-weight:800;font-size:16px;margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--surface2)}
+  .form-section:first-child{margin-top:0}
+
+  /* ---------- Table (offers) ---------- */
+  .table-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:11px 14px;text-align:start;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{background:var(--surface2);font-size:13px;color:var(--muted)}
+  tr:last-child td{border-bottom:none}
+  @media (max-width:760px){
+    table,thead,tbody,tr,td{display:block}
+    thead{display:none}
+    tr{border-bottom:1px solid var(--line);padding:8px 0}
+    tr:last-child{border-bottom:none}
+    td{border-bottom:none;padding:5px 14px;display:flex;justify-content:space-between;gap:16px}
+    td::before{content:attr(data-label);color:var(--muted);font-weight:700;font-size:13px;flex:none}
+    td.cell-action{justify-content:flex-start}
+    td.cell-action::before{content:""}
+  }
+
+  /* ---------- Logs ---------- */
+  .log-item{display:flex;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}
+  .log-item:last-child{border-bottom:none}
+  .log-dot{width:34px;height:34px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;flex:none;font-size:16px}
+  .log-item .who{font-weight:700}
+  .log-item .when{color:var(--muted);font-size:12.5px}
+
+  /* ---------- Login ---------- */
+  .login-shell{min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:var(--bg)}
+  .login-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+    padding:34px 28px;max-width:420px;width:100%;text-align:center;
+  }
+  .login-mark{
+    width:64px;height:64px;border-radius:18px;background:var(--brand);color:#fff;margin:0 auto 14px;
+    display:grid;place-items:center;font-size:30px;font-weight:800;
+  }
+  .login-card h1{font-size:24px}
+  .login-card .sub{color:var(--muted);margin:6px 0 20px}
+  .pin-input{text-align:center;font-size:22px;letter-spacing:6px;font-weight:800}
+  .demo-note{
+    background:var(--accent-soft);border:1px solid var(--accent);color:var(--ink);
+    border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:16px;text-align:start;
+  }
+  .error-box{
+    background:var(--danger-soft);color:var(--danger);border-radius:10px;
+    padding:10px 14px;font-size:14.5px;font-weight:700;margin-bottom:14px;text-align:start;
+  }
+  .success-box{
+    background:var(--ok-soft);color:var(--ok);border-radius:10px;
+    padding:12px 16px;font-size:15px;font-weight:700;text-align:start;
+  }
+
+  /* ---------- Apply view ---------- */
+  .apply-hero{background:var(--brand);color:#fff;padding:34px 16px 30px;text-align:center}
+  .apply-hero h1{font-size:28px}
+  .apply-hero p{opacity:.9;margin:8px auto 0;max-width:560px}
+  .apply-job{
+    text-align:start;width:100%;background:var(--surface);border:2px solid var(--line);
+    border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);
+  }
+  .apply-job[aria-pressed="true"]{border-color:var(--brand2);background:var(--surface2)}
+  .apply-job h3{font-size:17px}
+  .job-details{
+    background:var(--surface2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;margin-top:16px;white-space:pre-wrap;font-size:15px;
+  }
+  .job-details h3{font-size:16px;margin-bottom:6px}
+  .file-drop{
+    border:1.5px dashed var(--line);border-radius:10px;padding:14px;text-align:center;
+    background:var(--surface2);cursor:pointer;display:block;min-height:44px;
+  }
+  .file-drop:hover{border-color:var(--brand2)}
+  .file-drop input{display:none}
+  .success-screen{text-align:center;padding:44px 20px}
+  .success-ico{
+    width:76px;height:76px;border-radius:50%;background:var(--ok-soft);color:var(--ok);
+    display:grid;place-items:center;font-size:38px;margin:0 auto 16px;
+  }
+  .ref-id{
+    display:inline-block;background:var(--surface2);border:1px dashed var(--line);
+    border-radius:10px;padding:8px 18px;font-weight:800;direction:ltr;margin-top:10px;
+  }
+
+  /* ---------- Modal / toast ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(8,20,16,.55);z-index:80;
+    display:grid;place-items:end center;padding:0;
+  }
+  @media (min-width:700px){.overlay{place-items:center;padding:20px}}
+  .modal{
+    background:var(--surface);width:100%;max-width:860px;max-height:94dvh;overflow-y:auto;
+    border-radius:20px 20px 0 0;padding:22px;
+  }
+  @media (min-width:700px){.modal{border-radius:20px}}
+  .modal-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}
+  .modal-head h2{font-size:20px;flex:1}
+  .icon-btn{
+    width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+    background:var(--surface2);font-size:17px;flex:none;display:grid;place-items:center;
+  }
+  .modal-foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+  .modal-foot .spacer{flex:1}
+  .detail-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 18px;background:var(--surface2);border-radius:12px;padding:14px 16px}
+  .detail-grid .k{color:var(--muted);font-size:12.5px;font-weight:700}
+  .detail-grid .v{font-weight:700;word-break:break-word}
+  .score-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+  .score-row:last-child{border-bottom:none}
+  .score-btns{display:flex;gap:4px}
+  .score-btn{
+    width:38px;height:38px;border-radius:9px;border:1px solid var(--line);
+    background:var(--surface);font-weight:800;font-size:14px;
+  }
+  .score-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#241a02}
+  .wa-preview{min-height:110px;background:var(--ok-soft);border-color:transparent}
+  .attempts-row{display:flex;gap:8px;align-items:stretch}
+  .attempts-row input{flex:1}
+  .toast{
+    position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    inset-inline:16px;z-index:120;display:flex;justify-content:center;pointer-events:none;
+  }
+  .toast-in{
+    background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 20px;
+    font-weight:700;box-shadow:var(--shadow);max-width:520px;text-align:center;font-size:15px;
+  }
+  .spinner{
+    width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);
+    border-top-color:#fff;display:inline-block;animation:spin .7s linear infinite;vertical-align:-3px;
+  }
+  .spinner.dark{border-color:var(--line);border-top-color:var(--brand2)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.spinner{animation:none}.funnel-fill{transition:none}}
+  .loading-box{text-align:center;padding:60px 16px;color:var(--muted)}
+  .ltr{direction:ltr;unicode-bidi:embed}
+  .tag{display:inline-block;background:var(--info-soft);color:var(--info);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;margin:2px}
+  .tag.pool{background:var(--violet-soft);color:var(--violet)}
+  .sla-bad{color:var(--danger);font-weight:800}.sla-warn{color:var(--warn);font-weight:800}
+  .kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:12px;overflow-x:auto;padding-bottom:14px;align-items:start}
+  .kcol{background:var(--surface2);border:1px solid var(--line);border-radius:var(--radius);padding:10px;min-height:120px}
+  .kcol h3{font-size:14px;margin-bottom:8px;display:flex;justify-content:space-between}
+  .kcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;box-shadow:var(--shadow)}
+  .kcard .nm{font-weight:800}.kcard select{min-height:36px;padding:5px 8px;font-size:13px;margin-top:6px}
+  .check-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media (max-width:640px){.check-grid{grid-template-columns:1fr}}
+  .check-item{display:flex;gap:8px;align-items:center;background:var(--surface2);border-radius:10px;padding:9px 12px;font-weight:700;font-size:14px}
+  .check-item input{width:19px;height:19px;flex:none}
+  .bar-row{display:grid;grid-template-columns:150px 1fr 92px;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+  @media (max-width:560px){.bar-row{grid-template-columns:104px 1fr 78px}}
+</style>
+</head>
+<body>
+
+<!-- ======== شاشة الدخول ======== -->
+<div id="loginView" class="hidden"></div>
+
+<!-- ======== لوحة التحكم ======== -->
+<div id="dashboardView" class="hidden"></div>
+
+<!-- ======== صفحة التقديم العامة ======== -->
+<div id="applyView" class="hidden"></div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
+<script src="../js/config.js"></script>
+<script src="config.js"></script>
+<script>
+/* =====================================================================
+   إعدادات المنصة:
+   الإعدادات نفسها في ملف config.js المنفصل — عدّل هناك فقط.
+   webAppUrl الفاضي يرث رابط باك إند hr-system؛ والوضع التجريبي
+   (?demo=1) ببيانات محفوظة في المتصفح ورقم الدخول التجريبي 1234.
+   ===================================================================== */
+const CONFIG = window.MASAR_CONFIG || { companyName: "مسار – منصة التوظيف", webAppUrl: "", demoPin: "1234" };
+/* دمج hr-system: رابط الباك إند الموحّد يأتي من js/config.js في النظام الأم
+   (APPS_SCRIPT_URL) ما لم يُضبط webAppUrl صراحة في masar/config.js.
+   ?demo=1 يجبر الوضع التجريبي للفحص المحلي، و?embedded=1 يعني داخل تنقّل النظام. */
+if (!CONFIG.webAppUrl && typeof APPS_SCRIPT_URL !== "undefined" && APPS_SCRIPT_URL) CONFIG.webAppUrl = APPS_SCRIPT_URL;
+const MASAR_PARAMS = new URLSearchParams(location.search || "");
+const EMBEDDED = MASAR_PARAMS.get("embedded") === "1" || (window.parent && window.parent !== window);
+const DEMO = MASAR_PARAMS.get("demo") === "1" || !CONFIG.webAppUrl;
+const STAGES = [
+  ["new","جديد"],["contacted","تم التواصل"],["replied","رد"],["no_reply","مردش"],
+  ["interview_scheduled","مقابلة مجدولة"],["interview_attended","حضر المقابلة"],
+  ["no_show","نوشو (لم يحضر)"],["evaluated","تم التقييم"],["offer_sent","عرض مرسل"],
+  ["offer_accepted","قبل العرض"],["offer_rejected","رفض العرض"],["hired","تم التعيين"],
+  ["rejected","مرفوض"],["withdrawn","انسحب"]
+];
+const STAGE_LABEL = {}; STAGES.forEach(function(s){ STAGE_LABEL[s[0]] = s[1]; });
+const REASONS = {
+  no_show:["اعتذر قبل الميعاد","ظرف طارئ","قبل وظيفة تانية","الميعاد مكانش مناسب","مردش على التأكيد","أخرى"],
+  offer_rejected:["الراتب أقل من المتوقع","قبل عرض تاني","مكان العمل بعيد","مواعيد العمل مش مناسبة","مفيش تأمينات/مزايا كافية","أخرى"],
+  rejected:["خبرة غير كافية","الراتب المتوقع أعلى من الميزانية","غير مناسب للوظيفة","تقييم المقابلة ضعيف","المؤهل غير مطابق","أخرى"],
+  withdrawn:["قبل وظيفة تانية","ظروف شخصية","مكان العمل بعيد","غيّر رأيه","أخرى"]
+};
+const OFFER_STATUS = { sent:"مرسل – في الانتظار", accepted:"مقبول", rejected:"مرفوض", expired:"منتهي" };
+const JOB_STATUS = { open:"مفتوحة", paused:"موقوفة مؤقتاً", closed:"مغلقة" };
+const LOG_TYPE = { application:"تقديم جديد", stage:"تغيير حالة", followup:"متابعة", note:"ملاحظة", offer:"عرض وظيفي", job:"وظيفة" };
+const SOURCES = ["فيسبوك","وظائف.كوم / Wuzzuf","لينكدإن","ترشيح من موظف","إعلان داخلي","واتساب","أخرى"];
+const EDUCATION = ["ثانوية عامة","دبلوم","بكالوريوس / ليسانس","ماجستير","دكتوراه","أخرى"];
+const MILITARY = ["أدى الخدمة","معافى","مؤجل","غير مطلوب / أنثى","أخرى"];
+const NOTICE = ["متاح فوراً","أسبوع","أسبوعين","شهر","أكثر من شهر"];
+const SCORE_FIELDS = [
+  ["scoreTechnical","الكفاءة الفنية"],["scoreCommunication","التواصل"],
+  ["scoreExperience","الخبرة العملية"],["scoreCulture","الملاءمة الثقافية"],
+  ["scoreProblemSolving","حل المشكلات"],["scoreMotivation","الدافعية والالتزام"]
+];
+const PRIORITY = { urgent:"عاجلة", high:"عالية", normal:"عادية", low:"منخفضة" };
+const APPROVAL = { approved:"معتمدة", pending:"بانتظار الاعتماد", rejected:"مرفوضة" };
+const OFFER_APPROVAL = { "":"—", pending:"بانتظار اعتماد العرض", approved:"العرض معتمد", rejected:"اعتماد العرض مرفوض" };
+const RECOMMENDATION = { "":"— بدون توصية —", strong_hire:"تعيين بقوة", hire:"تعيين", hold:"احتياطي / انتظار", no_hire:"عدم تعيين" };
+const ONBOARDING_ITEMS = ["توقيع العقد","استلام الأوراق والمستندات","فتح حسابات الأنظمة","تجهيز المعدات ومكان العمل","تعريف بالمدير والفريق","تأكيد موعد أول يوم"];
+/* SLA بالأيام لكل مرحلة نشطة قبل اعتبارها متأخرة */
+const SLA_DAYS = { new:2, contacted:3, replied:3, no_reply:4, interview_scheduled:7,
+  interview_attended:3, evaluated:4, offer_sent:3, offer_accepted:7 };
+const TERMINAL_STAGES = ["hired","rejected","withdrawn","offer_rejected","no_show"];
+
+/* ---------------- أدوات مساعدة ---------------- */
+function esc(v){
+  return String(v == null ? "" : v)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function uid(prefix){ return prefix + "_" + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function nowISO(){ return new Date().toISOString(); }
+function num(v){ var n = Number(v); return isFinite(n) ? n : 0; }
+var moneyFmt = new Intl.NumberFormat("ar-EG",{maximumFractionDigits:0});
+function money(v){ return v === "" || v == null || num(v) === 0 ? "—" : moneyFmt.format(num(v)) + " ج.م."; }
+function salaryRange(j){
+  var a = num(j.salaryMin), b = num(j.salaryMax);
+  if(a && b) return moneyFmt.format(a) + " – " + moneyFmt.format(b) + " ج.م.";
+  if(a) return "من " + moneyFmt.format(a) + " ج.م.";
+  if(b) return "حتى " + moneyFmt.format(b) + " ج.م.";
+  return j.salaryNote ? esc(j.salaryNote) : "الراتب يُحدد في المقابلة";
+}
+function fmtDate(v){
+  if(!v) return "—";
+  var m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  var d = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(v);
+  if(isNaN(d)) return esc(v);
+  return d.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"});
+}
+function fmtDateTime(v){
+  if(!v) return "—";
+  var d = new Date(v); if(isNaN(d)) return esc(v);
+  return d.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"}) +
+    " – " + d.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"});
+}
+function toLocalInput(v){
+  if(!v) return "";
+  var d = new Date(v); if(isNaN(d)) return "";
+  var p = function(n){ return String(n).padStart(2,"0"); };
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes());
+}
+function toLocalDate(v){
+  /* تاريخ بدون وقت يفضل زي ما هو، والتوقيت الكامل يتحول بالتوقيت المحلي
+     عشان اليوم ما يتحركش مع كل فتح وحفظ */
+  if(!v) return "";
+  var s = String(v);
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  var d = new Date(s); if(isNaN(d)) return "";
+  var p = function(n){ return String(n).padStart(2,"0"); };
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+}
+function safeUrl(v){
+  var s = String(v || "").trim();
+  return /^https?:\/\//i.test(s) ? s : "";
+}
+function normalizePhone(raw){
+  /* أرقام عربية مشرقية (٠١٢٣) وفارسية (۰۱۲۳) تتحول لأرقام لاتينية الأول */
+  var s = String(raw || "")
+    .replace(/[٠-٩]/g, function(ch){ return String(ch.charCodeAt(0) - 0x660); })
+    .replace(/[۰-۹]/g, function(ch){ return String(ch.charCodeAt(0) - 0x6F0); });
+  var d = s.replace(/[^\d]/g,"");
+  if(d.indexOf("0020") === 0) d = d.slice(2);
+  else if(/^0201[0125]\d{8}$/.test(d)) d = d.slice(1);
+  if(/^01\d{9}$/.test(d)) d = "20" + d.slice(1);
+  else if(/^1\d{9}$/.test(d)) d = "20" + d;
+  return d;
+}
+function validPhone(raw){
+  var d = normalizePhone(raw);
+  return /^201[0125]\d{8}$/.test(d) || (d.length >= 10 && d.length <= 15 && d.indexOf("20") !== 0);
+}
+function validateCvFile(file){
+  if(!file) return "";
+  var extOk = /\.(pdf|doc|docx)$/i.test(String(file.name || ""));
+  var mime = String(file.mimeType || "");
+  var mimeOk = !mime || mime === "application/pdf" || mime === "application/msword" ||
+    mime === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ||
+    mime === "application/octet-stream";
+  if(!extOk || !mimeOk) return "ملف الـ CV لازم يكون PDF أو Word (.pdf أو .doc أو .docx).";
+  if(file.base64 && file.base64.length > 5 * 1024 * 1024 * 4 / 3 + 1024){
+    return "حجم ملف الـ CV أكبر من 5 ميجا. اختر ملف أصغر أو حط رابط Google Drive.";
+  }
+  return "";
+}
+function validateRanges(c){
+  var year = new Date().getFullYear();
+  function bad(v, min, max){
+    return v !== "" && v != null && (!isFinite(Number(v)) || Number(v) < min || Number(v) > max);
+  }
+  if(bad(c.age, 16, 80)) return "السن لازم يكون بين 16 و80 سنة.";
+  if(bad(c.experienceYears, 0, 60)) return "سنوات الخبرة لازم تكون بين 0 و60 سنة.";
+  if(bad(c.currentSalary, 0, 1000000000) || bad(c.expectedSalary, 0, 1000000000)){
+    return "الراتب لا يمكن أن يكون رقماً سالباً.";
+  }
+  if(bad(c.graduationYear, 1950, year + 1)){
+    return "سنة التخرج لازم تكون بين 1950 و" + (year + 1) + ".";
+  }
+  return "";
+}
+function avgScore(c){
+  var vals = SCORE_FIELDS.map(function(f){ return num(c[f[0]]); }).filter(function(v){ return v > 0; });
+  if(!vals.length) return 0;
+  return vals.reduce(function(a,b){ return a+b; },0) / vals.length;
+}
+function starsHTML(score){
+  if(!score) return "";
+  var full = Math.round(score), out = "";
+  for(var i=1;i<=5;i++) out += i <= full ? "★" : '<span class="off">★</span>';
+  return '<span class="stars" title="متوسط التقييم ' + score.toFixed(1) + ' من 5">' + out + "</span> " +
+    '<span class="muted small-text">' + score.toFixed(1) + "/5</span>";
+}
+function stageBadge(stage){
+  return '<span class="badge st-' + esc(stage) + '">' + esc(STAGE_LABEL[stage] || stage) + "</span>";
+}
+function splitList(v){ return String(v || "").split(/[,،;]/).map(function(x){ return x.trim(); }).filter(Boolean); }
+function tagsHTML(c){
+  var out = splitList(c.tags).map(function(t){ return '<span class="tag">' + esc(t) + "</span>"; }).join("");
+  if(c.talentPool === true || c.talentPool === "true" || c.talentPool === "نعم")
+    out += '<span class="tag pool">مخزون مواهب</span>';
+  return out;
+}
+function daysSince(v){
+  if(!v) return null;
+  var d = new Date(v); if(isNaN(d)) return null;
+  return Math.floor((Date.now() - d.getTime()) / 864e5);
+}
+function stageAgeDays(c){ var d = daysSince(c.stageChangedAt || c.updatedAt || c.createdAt); return d == null ? 0 : Math.max(0, d); }
+function slaInfo(c){
+  var limit = SLA_DAYS[c.stage];
+  if(limit == null) return null;
+  var age = stageAgeDays(c);
+  return { age:age, limit:limit, breached:age > limit, dueSoon:age === limit };
+}
+function slaBreaches(list){
+  return (list || state.candidates).filter(function(c){ var i = slaInfo(c); return i && i.breached; })
+    .sort(function(a,b){ return stageAgeDays(b) - stageAgeDays(a); });
+}
+function isApprovedJob(j){ return !j.approvalStatus || j.approvalStatus === "approved"; }
+function publicJob(j){
+  return { id:j.id, title:j.title, department:j.department, location:j.location, type:j.type,
+    headcount:j.headcount, salaryMin:j.salaryMin, salaryMax:j.salaryMax, salaryNote:j.salaryNote,
+    status:j.status, description:j.description, requirements:j.requirements, customQuestion:j.customQuestion };
+}
+function candidateInvariants(updated, old){
+  var stageOffer = { offer_sent:"sent", offer_accepted:"accepted", offer_rejected:"rejected" };
+  if(stageOffer[updated.stage]) updated.offerStatus = stageOffer[updated.stage];
+  if(updated.stage === "hired"){
+    if(num(updated.offerSalary) || updated.offerSentAt || updated.offerStatus) updated.offerStatus = "accepted";
+    if(!updated.onboardingStatus) updated.onboardingStatus = "in_progress";
+  }
+  if(updated.stage === "offer_sent" && !updated.offerSentAt) updated.offerSentAt = toLocalDate(nowISO());
+  if(!REASONS[updated.stage]) updated.reason = "";
+  if(updated.stage === "no_reply" && num(updated.contactAttempts) < 1) updated.contactAttempts = 1;
+  var doneCount = splitList(updated.onboardingChecklist).length;
+  if(doneCount === ONBOARDING_ITEMS.length) updated.onboardingStatus = "done";
+  else if(updated.onboardingStatus === "done") updated.onboardingStatus = "in_progress";
+  return updated;
+}
+function offerGateError(updated, old){
+  if(updated.stage === "offer_sent" && (!old || old.stage !== "offer_sent") &&
+     updated.offerApprovalStatus !== "approved")
+    return "اعتماد العرض مطلوب قبل إرساله: اضبط «اعتماد العرض» على «معتمد» واكتب من اعتمده.";
+  return "";
+}
+function pct(n, d){ return d ? Math.round(n / d * 100) : 0; }
+function funnelStats(list){
+  list = list || state.candidates;
+  var total = list.length;
+  var replied = list.filter(hasReplied).length;
+  var interviewed = list.filter(hasAttended).length;
+  var offers = list.filter(hasOffer).length;
+  var accepted = list.filter(function(c){ return c.stage === "offer_accepted" || c.stage === "hired"; }).length;
+  var hired = list.filter(function(c){ return c.stage === "hired"; }).length;
+  offers = Math.max(offers, accepted);
+  return { total:total, replied:replied, interviewed:interviewed, offers:offers, accepted:accepted, hired:hired };
+}
+function sourceStats(){
+  var map = {};
+  state.candidates.forEach(function(c){
+    var src = c.source || "غير محدد";
+    if(!map[src]) map[src] = [];
+    map[src].push(c);
+  });
+  return Object.keys(map).map(function(src){
+    var f = funnelStats(map[src]);
+    f.source = src;
+    return f;
+  }).sort(function(a,b){ return b.total - a.total; });
+}
+function timeToHireDays(){
+  var vals = [];
+  state.candidates.filter(function(c){ return c.stage === "hired"; }).forEach(function(c){
+    var hireLog = state.logs.filter(function(l){
+      return l.candidateId === c.id && l.type === "stage" && /تم التعيين/.test(l.note || "");
+    }).sort(function(a,b){ return new Date(a.createdAt) - new Date(b.createdAt); })[0];
+    var end = hireLog ? new Date(hireLog.createdAt) : new Date(c.updatedAt || c.createdAt);
+    var start = new Date(c.createdAt);
+    if(!isNaN(end) && !isNaN(start) && end >= start) vals.push((end - start) / 864e5);
+  });
+  if(!vals.length) return null;
+  return Math.round(vals.reduce(function(a,b){ return a+b; },0) / vals.length * 10) / 10;
+}
+function toast(msg){
+  var root = document.getElementById("toastRoot");
+  root.innerHTML = '<div class="toast"><div class="toast-in">' + esc(msg) + "</div></div>";
+  setTimeout(function(){ root.innerHTML = ""; }, 3400);
+}
+function copyText(text, okMsg){
+  function done(){ toast(okMsg || "اتنسخ بنجاح"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }
+    catch(e){ toast("انسخ الرابط يدوياً: " + text); }
+    document.body.removeChild(ta);
+  }
+}
+function applyLink(jobId){
+  var base = location.href.split("#")[0].split("?")[0].replace(/[^/]*$/, "");
+  return base + "apply.html" + (jobId ? "?job=" + encodeURIComponent(jobId) : "");
+}
+
+/* =====================================================================
+   طبقة البيانات — نفس الواجهة في الوضعين:
+   - وضع حقيقي: POST إلى Google Apps Script Web App
+   - وضع تجريبي (webAppUrl فاضي): localStorage بنفس المنطق بالظبط
+   ===================================================================== */
+var DEMO_KEY = "masar_demo_v1";
+
+function seedDemo(){
+  var today = new Date(); today.setHours(11,0,0,0);
+  var tomorrow = new Date(Date.now() + 864e5); tomorrow.setHours(10,30,0,0);
+  var d = function(daysAgo){ return new Date(Date.now() - daysAgo*864e5).toISOString(); };
+  var jobs = [
+    { id:"job_demo_1", title:"محاسب أول", department:"الإدارة المالية", location:"القاهرة – مدينة نصر",
+      type:"دوام كامل", headcount:2, salaryMin:12000, salaryMax:16000, salaryNote:"حسب الخبرة",
+      status:"open", description:"مسؤول عن القيود اليومية، التسويات البنكية، وإعداد التقارير الشهرية.",
+      requirements:"خبرة 3 سنوات على الأقل في المحاسبة، إجادة Excel وبرامج ERP.",
+      customQuestion:"إيه البرامج المحاسبية اللي اشتغلت عليها قبل كده؟", priority:"high",
+      hiringManager:"أ. هبة – مديرة الحسابات", targetDate:d(-12).slice(0,10), approvalStatus:"approved",
+      createdAt:d(14), updatedAt:d(2) },
+    { id:"job_demo_2", title:"ممثل خدمة عملاء", department:"خدمة العملاء", location:"الجيزة – المهندسين",
+      type:"دوام كامل – شفتات", headcount:5, salaryMin:7000, salaryMax:9000, salaryNote:"+ حوافز شهرية",
+      status:"open", description:"الرد على استفسارات العملاء هاتفياً وعبر واتساب ومتابعة الطلبات.",
+      requirements:"لباقة في التعامل، إجادة الكمبيوتر، يفضّل خبرة سابقة في الكول سنتر.",
+      customQuestion:"تقدر تشتغل شفتات مسائية؟", priority:"urgent",
+      hiringManager:"أ. كريم – مشرف خدمة العملاء", targetDate:d(-7).slice(0,10), approvalStatus:"approved",
+      createdAt:d(10), updatedAt:d(1) },
+    { id:"job_demo_3", title:"أخصائي موارد بشرية", department:"الموارد البشرية", location:"القاهرة – التجمع الخامس",
+      type:"دوام كامل", headcount:1, salaryMin:10000, salaryMax:14000, salaryNote:"",
+      status:"paused", description:"إدارة التوظيف وشؤون العاملين وملفات الموظفين.",
+      requirements:"خبرة سنتين في HR، معرفة بقانون العمل والتأمينات.",
+      customQuestion:"", priority:"normal", hiringManager:"", targetDate:"", approvalStatus:"pending",
+      createdAt:d(30), updatedAt:d(5) }
+  ];
+  function cand(o){
+    var base = { email:"", city:"", experienceYears:"", expectedSalary:"", currentSalary:"",
+      source:"فيسبوك", education:"بكالوريوس / ليسانس", graduationYear:"", militaryStatus:"",
+      age:"", noticePeriod:"أسبوعين", availableStart:"", customAnswer:"", cvUrl:"", cvFileName:"",
+      stage:"new", contactAttempts:0, interviewAt:"", interviewer:"",
+      scoreTechnical:0, scoreCommunication:0, scoreExperience:0, scoreCulture:0,
+      scoreProblemSolving:0, scoreMotivation:0, recommendation:"",
+      skills:"", tags:"", screeningScore:"", screeningNotes:"", talentPool:"",
+      offerApprovalStatus:"", offerApprovedBy:"", onboardingStatus:"", onboardingChecklist:"",
+      stageChangedAt:o.updatedAt || o.createdAt || "",
+      evaluationNotes:"", offerSalary:"", offerSentAt:"", offerStatus:"", reason:"", notes:"" };
+    for(var k in o) base[k] = o[k];
+    return base;
+  }
+  var candidates = [
+    cand({ id:"cand_demo_1", jobId:"job_demo_1", jobTitle:"محاسب أول", name:"أحمد سامي (تجريبي)",
+      phone:"01012345678", email:"ahmed.demo@example.com", city:"مدينة نصر", experienceYears:4,
+      expectedSalary:14000, currentSalary:11000, graduationYear:2019, militaryStatus:"أدى الخدمة",
+      age:28, customAnswer:"اشتغلت على Odoo وQuickBooks", cvFileName:"Ahmed-CV.pdf",
+      stage:"new", skills:"Excel, Odoo, تسويات بنكية", tags:"أولوية فرز", screeningScore:82,
+      screeningNotes:"خبرة مطابقة وراتب داخل النطاق", createdAt:d(4), updatedAt:d(4) }),
+    cand({ id:"cand_demo_2", jobId:"job_demo_2", jobTitle:"ممثل خدمة عملاء", name:"منى خالد (تجريبي)",
+      phone:"01123456789", city:"المهندسين", experienceYears:1, expectedSalary:8000,
+      graduationYear:2023, militaryStatus:"غير مطلوب / أنثى", age:24, customAnswer:"أيوه، متاحة",
+      stage:"no_reply", contactAttempts:2, notes:"اتصلنا مرتين في أوقات مختلفة.",
+      createdAt:d(3), updatedAt:d(1) }),
+    cand({ id:"cand_demo_3", jobId:"job_demo_1", jobTitle:"محاسب أول", name:"محمود رضا (تجريبي)",
+      phone:"01234567890", email:"mahmoud.demo@example.com", city:"شبرا", experienceYears:5,
+      expectedSalary:15000, currentSalary:12500, graduationYear:2018, militaryStatus:"معافى",
+      age:30, customAnswer:"SAP وExcel متقدم", stage:"interview_scheduled", contactAttempts:1,
+      interviewAt:today.toISOString(), interviewer:"أ. هبة – مديرة الحسابات",
+      createdAt:d(6), updatedAt:d(1) }),
+    cand({ id:"cand_demo_4", jobId:"job_demo_2", jobTitle:"ممثل خدمة عملاء", name:"سارة عمرو (تجريبي)",
+      phone:"01555667788", city:"الدقي", experienceYears:2, expectedSalary:8500,
+      graduationYear:2022, militaryStatus:"غير مطلوب / أنثى", age:25, customAnswer:"متاحة للشفت المسائي",
+      stage:"interview_scheduled", contactAttempts:1, interviewAt:tomorrow.toISOString(),
+      interviewer:"أ. كريم – مشرف خدمة العملاء", createdAt:d(4), updatedAt:d(0) }),
+    cand({ id:"cand_demo_5", jobId:"job_demo_2", jobTitle:"ممثل خدمة عملاء", name:"يوسف ناصر (تجريبي)",
+      phone:"01098765432", city:"إمبابة", experienceYears:0, expectedSalary:7000,
+      graduationYear:2024, militaryStatus:"مؤجل", age:23, stage:"no_show", contactAttempts:2,
+      interviewAt:d(2), interviewer:"أ. كريم – مشرف خدمة العملاء", reason:"مردش على التأكيد",
+      createdAt:d(8), updatedAt:d(2) }),
+    cand({ id:"cand_demo_6", jobId:"job_demo_1", jobTitle:"محاسب أول", name:"دينا وليد (تجريبي)",
+      phone:"01144556677", email:"dina.demo@example.com", city:"مصر الجديدة", experienceYears:6,
+      expectedSalary:16000, currentSalary:13500, graduationYear:2017,
+      militaryStatus:"غير مطلوب / أنثى", age:31, customAnswer:"Odoo وSAP",
+      stage:"offer_sent", contactAttempts:1, interviewAt:d(4), interviewer:"أ. هبة – مديرة الحسابات",
+      scoreTechnical:5, scoreCommunication:4, scoreExperience:5, scoreCulture:4, scoreProblemSolving:5, scoreMotivation:4,
+      recommendation:"strong_hire", skills:"Odoo, SAP, Excel", tags:"مرشحة قوية", screeningScore:91,
+      offerApprovalStatus:"approved", offerApprovedBy:"مدير الإدارة المالية",
+      evaluationNotes:"ممتازة فنياً، جاهزة تقود ملف التسويات.",
+      offerSalary:15500, offerSentAt:d(1), offerStatus:"sent", createdAt:d(12), updatedAt:d(1) }),
+    cand({ id:"cand_demo_7", jobId:"job_demo_2", jobTitle:"ممثل خدمة عملاء", name:"عمر فاروق (تجريبي)",
+      phone:"01277889900", city:"فيصل", experienceYears:3, expectedSalary:10000, currentSalary:9000,
+      graduationYear:2020, militaryStatus:"أدى الخدمة", age:27, stage:"offer_rejected",
+      contactAttempts:1, interviewAt:d(7), interviewer:"أ. كريم – مشرف خدمة العملاء",
+      scoreTechnical:4, scoreCommunication:5, scoreExperience:4, scoreCulture:4,
+      evaluationNotes:"تواصل ممتاز.", offerSalary:8500, offerSentAt:d(5), offerStatus:"rejected",
+      reason:"الراتب أقل من المتوقع", createdAt:d(15), updatedAt:d(4) }),
+    cand({ id:"cand_demo_8", jobId:"job_demo_2", jobTitle:"ممثل خدمة عملاء", name:"نورهان عادل (تجريبي)",
+      phone:"01066554433", email:"nour.demo@example.com", city:"الهرم", experienceYears:2,
+      expectedSalary:8000, currentSalary:6500, graduationYear:2021,
+      militaryStatus:"غير مطلوب / أنثى", age:26, stage:"hired", contactAttempts:1,
+      interviewAt:d(9), interviewer:"أ. كريم – مشرف خدمة العملاء",
+      scoreTechnical:4, scoreCommunication:5, scoreExperience:3, scoreCulture:5,
+      evaluationNotes:"حماس واضح وسرعة تعلم.", offerSalary:8000, offerSentAt:d(8),
+      offerStatus:"accepted", availableStart:d(-3).slice(0,10), onboardingStatus:"in_progress",
+      onboardingChecklist:"توقيع العقد,استلام الأوراق والمستندات,تأكيد موعد أول يوم",
+      createdAt:d(18), updatedAt:d(6) })
+  ];
+  var logs = [
+    { id:"log_demo_1", candidateId:"cand_demo_1", candidateName:"أحمد سامي (تجريبي)", jobId:"job_demo_1",
+      type:"application", note:"قدّم على وظيفة محاسب أول", createdAt:d(0) },
+    { id:"log_demo_2", candidateId:"cand_demo_2", candidateName:"منى خالد (تجريبي)", jobId:"job_demo_2",
+      type:"followup", note:"محاولة اتصال 2 – مردتش، هنحاول تاني بكرة الصبح", createdAt:d(1) },
+    { id:"log_demo_3", candidateId:"cand_demo_3", candidateName:"محمود رضا (تجريبي)", jobId:"job_demo_1",
+      type:"stage", note:"تغيّرت الحالة من «رد» إلى «مقابلة مجدولة»", createdAt:d(1) },
+    { id:"log_demo_4", candidateId:"cand_demo_6", candidateName:"دينا وليد (تجريبي)", jobId:"job_demo_1",
+      type:"offer", note:"اتبعت عرض وظيفي براتب 15,500 ج.م.", createdAt:d(1) },
+    { id:"log_demo_5", candidateId:"cand_demo_8", candidateName:"نورهان عادل (تجريبي)", jobId:"job_demo_2",
+      type:"stage", note:"تغيّرت الحالة من «قبل العرض» إلى «تم التعيين»", createdAt:d(6) }
+  ];
+  return { jobs:jobs, candidates:candidates, logs:logs };
+}
+function demoLoad(){
+  try{
+    var raw = localStorage.getItem(DEMO_KEY);
+    if(raw){ var parsed = JSON.parse(raw);
+      if(parsed && Array.isArray(parsed.jobs)){
+        if(!Array.isArray(parsed.candidates)) parsed.candidates = [];
+        if(!Array.isArray(parsed.logs)) parsed.logs = [];
+        return parsed;
+      } }
+  }catch(e){}
+  var seed = seedDemo();
+  demoSave(seed);
+  return seed;
+}
+function demoSave(store){
+  try{ localStorage.setItem(DEMO_KEY, JSON.stringify(store)); }catch(e){}
+}
+function demoLog(store, candidate, type, note){
+  store.logs.unshift({ id:uid("log"), candidateId:candidate.id, candidateName:candidate.name,
+    jobId:candidate.jobId, type:type, note:note, createdAt:nowISO() });
+}
+function demoApi(payload){
+  return new Promise(function(resolve){
+    setTimeout(function(){
+      var store = demoLoad();
+      var action = payload.action;
+      if(action === "publicJobs"){
+        resolve({ ok:true, jobs:store.jobs.filter(function(j){ return j.status === "open" && isApprovedJob(j); })
+          .map(publicJob) });
+      }
+      else if(action === "apply"){
+        var c = payload.candidate || {};
+        if(c.website){ resolve({ ok:true, id:uid("cand") }); return; }
+        var cvErr = validateCvFile(payload.cvFile);
+        if(cvErr){ resolve({ ok:false, error:cvErr }); return; }
+        var rangeErr = validateRanges(c);
+        if(rangeErr){ resolve({ ok:false, error:rangeErr }); return; }
+        var phone = normalizePhone(c.phone);
+        var dup = store.candidates.some(function(x){
+          return x.jobId === c.jobId && normalizePhone(x.phone) === phone;
+        });
+        if(dup){
+          resolve({ ok:false, error:"رقم الموبايل ده قدّم قبل كده على نفس الوظيفة. لو عايز تعدّل بياناتك تواصل معانا." });
+          return;
+        }
+        var job = store.jobs.filter(function(j){ return j.id === c.jobId; })[0];
+        if(!job || job.status !== "open" || !isApprovedJob(job)){
+          resolve({ ok:false, error:"الوظيفة دي مش متاحة للتقديم حالياً." }); return;
+        }
+        c.id = uid("cand"); c.jobTitle = job.title; c.stage = "new";
+        c.contactAttempts = 0; c.interviewAt = ""; c.interviewer = "";
+        c.scoreTechnical = 0; c.scoreCommunication = 0; c.scoreExperience = 0; c.scoreCulture = 0;
+        c.scoreProblemSolving = 0; c.scoreMotivation = 0; c.recommendation = "";
+        c.tags = ""; c.screeningScore = ""; c.screeningNotes = ""; c.talentPool = "";
+        c.offerApprovalStatus = ""; c.offerApprovedBy = "";
+        c.onboardingStatus = ""; c.onboardingChecklist = ""; c.stageChangedAt = nowISO();
+        c.evaluationNotes = ""; c.offerSalary = ""; c.offerSentAt = ""; c.offerStatus = "";
+        c.reason = ""; c.notes = "";
+        c.cvFileName = payload.cvFile ? payload.cvFile.name : (c.cvFileName || "");
+        c.createdAt = nowISO(); c.updatedAt = nowISO();
+        store.candidates.unshift(c);
+        demoLog(store, c, "application", "قدّم على وظيفة " + job.title);
+        demoSave(store);
+        resolve({ ok:true, id:c.id });
+      }
+      else if(payload.pin !== CONFIG.demoPin){
+        resolve({ ok:false, error:"رقم الدخول غير صحيح." });
+      }
+      else if(action === "adminData"){
+        resolve({ ok:true, jobs:store.jobs, candidates:store.candidates, logs:store.logs });
+      }
+      else if(action === "saveJob"){
+        var job2 = payload.job || {};
+        if(job2.id){
+          var idx = store.jobs.findIndex(function(j){ return j.id === job2.id; });
+          if(idx < 0){ resolve({ ok:false, error:"الوظيفة غير موجودة." }); return; }
+          job2.createdAt = store.jobs[idx].createdAt; job2.updatedAt = nowISO();
+          store.jobs[idx] = job2;
+          store.candidates.forEach(function(x){
+            if(x.jobId === job2.id) x.jobTitle = job2.title;
+          });
+        } else {
+          job2.id = uid("job"); job2.createdAt = nowISO(); job2.updatedAt = nowISO();
+          store.jobs.unshift(job2);
+        }
+        demoSave(store);
+        resolve({ ok:true, job:job2 });
+      }
+      else if(action === "deleteJob"){
+        store.jobs = store.jobs.filter(function(j){ return j.id !== payload.id; });
+        demoSave(store);
+        resolve({ ok:true });
+      }
+      else if(action === "saveCandidate"){
+        var cand = payload.candidate || {};
+        var ci = store.candidates.findIndex(function(x){ return x.id === cand.id; });
+        if(ci < 0){ resolve({ ok:false, error:"المرشح غير موجود." }); return; }
+        var old = store.candidates[ci];
+        if(payload.expectedUpdatedAt && old.updatedAt && payload.expectedUpdatedAt !== old.updatedAt){
+          resolve({ ok:false, error:"المرشح اتعدّل من مكان تاني. حدّث الصفحة وراجع أحدث نسخة قبل الحفظ." }); return;
+        }
+        var gate = offerGateError(cand, old);
+        if(gate){ resolve({ ok:false, error:gate }); return; }
+        if(cand.screeningScore !== "" && cand.screeningScore != null &&
+           (num(cand.screeningScore) < 0 || num(cand.screeningScore) > 100)){
+          resolve({ ok:false, error:"درجة الفرز يجب أن تكون بين 0 و100." }); return;
+        }
+        candidateInvariants(cand, old);
+        cand.updatedAt = nowISO();
+        if(old.stage !== cand.stage) cand.stageChangedAt = nowISO();
+        else if(!cand.stageChangedAt) cand.stageChangedAt = old.stageChangedAt || old.updatedAt || "";
+        store.candidates[ci] = cand;
+        if(old.stage !== cand.stage){
+          demoLog(store, cand, "stage",
+            "تغيّرت الحالة من «" + (STAGE_LABEL[old.stage] || old.stage) +
+            "» إلى «" + (STAGE_LABEL[cand.stage] || cand.stage) + "»" +
+            (cand.reason ? " – السبب: " + cand.reason : ""));
+        }
+        if(payload.logNote){
+          demoLog(store, cand, "followup", payload.logNote);
+        }
+        demoSave(store);
+        resolve({ ok:true, candidate:cand });
+      }
+      else if(action === "deleteCandidate"){
+        store.candidates = store.candidates.filter(function(x){ return x.id !== payload.id; });
+        demoSave(store);
+        resolve({ ok:true });
+      }
+      else resolve({ ok:false, error:"طلب غير معروف." });
+    }, 180);
+  });
+}
+function api(payload){
+  if(DEMO) return demoApi(payload);
+  /* بروتوكول hr-system الموحّد: أفعال masar_* في نفس Apps Script،
+     الإدارة بجلسة النظام وصلاحية interview، والتقديم العام دون جلسة. */
+  var body = { action: "masar_" + payload.action, params: [payload],
+               token: (payload.action === "publicJobs" || payload.action === "apply")
+               ? "" : (localStorage.getItem("authToken") || "") };
+  return fetch(CONFIG.webAppUrl, {
+    method:"POST",
+    headers:{ "Content-Type":"text/plain;charset=utf-8" },
+    body:JSON.stringify(body)
+  }).then(function(r){ return r.json(); })
+    .then(function(data){
+      if(data && data.success === true) return data.result || { ok:true };
+      var err = (data && data.error) || "استجابة غير متوقعة من الخادم.";
+      if(err === "AUTH_REQUIRED") err = "انتهت جلسة نظام HR. سجّل الدخول في النظام مرة أخرى ثم حدّث الصفحة.";
+      if(err === "FORBIDDEN") err = "حسابك لا يملك صلاحية «منصة التوظيف» (interview) في نظام HR.";
+      return { ok:false, error:err };
+    })
+    .catch(function(){ return { ok:false, error:"تعذّر الاتصال بالخادم. تأكد من الإنترنت وحاول تاني." }; });
+}
+
+/* ---------------- حالة التطبيق ---------------- */
+var state = {
+  pin:"", loggedIn:false, tab:"overview",
+  jobs:[], candidates:[], logs:[],
+  apiWarning:"", candSearch:"", candJob:"", candStage:"", candPool:"", candMinScreen:"", logSearch:"",
+  applyJobs:[], applyJobId:"", applyDone:null, applyError:"", applyBusy:false, cvFileData:null,
+  applyJobUnavailable:false, applyFormCache:null, cvFileLabel:""
+};
+function jobById(id){ return state.jobs.filter(function(j){ return j.id === id; })[0]; }
+function candById(id){ return state.candidates.filter(function(c){ return c.id === id; })[0]; }
+function reloadAdmin(){
+  return api({ action:"adminData", pin:state.pin }).then(function(res){
+    if(res.ok){
+      state.jobs = res.jobs || []; state.candidates = res.candidates || []; state.logs = res.logs || [];
+      state.apiWarning = (!DEMO && res.schemaVersion !== 2)
+        ? "تنبيه: نسخة Apps Script المنشورة أقدم من الواجهة؛ حدّث Code.gs وأعد نشره حتى لا تضيع الحقول الجديدة." : "";
+    }
+    return res;
+  });
+}
+
+/* =====================================================================
+   شاشة الدخول
+   ===================================================================== */
+function renderLogin(error){
+  var el = document.getElementById("loginView");
+  el.innerHTML =
+    '<div class="login-shell"><div class="login-card">' +
+      '<div class="login-mark" aria-hidden="true">م</div>' +
+      "<h1>" + esc(CONFIG.companyName) + "</h1>" +
+      '<p class="sub">لوحة تحكم التوظيف – دخول الإدارة فقط</p>' +
+      (DEMO ? '<div class="demo-note"><strong>وضع تجريبي:</strong> لسه مفيش ربط بـ Google Sheets. ' +
+        'البيانات اللي شايفها تجريبية ومحفوظة في متصفحك، ورقم الدخول التجريبي: <strong class="ltr">1234</strong></div>' : "") +
+      (error ? '<div class="error-box" role="alert">' + esc(error) + "</div>" : "") +
+      (!DEMO && !EMBEDDED
+        ? '<div class="demo-note">إدارة التوظيف أصبحت داخل نظام HR بجلسة النظام وصلاحية «منصة التوظيف». ' +
+          '<a href="../index.html">افتح نظام HR وسجّل الدخول</a> ثم اختر «منصة التوظيف (مسار)».</div>'
+        : "") +
+      (DEMO
+        ? '<form id="loginForm">' +
+          '<div class="field"><label for="pinInput">رقم الدخول التجريبي (PIN)</label>' +
+          '<input class="pin-input" id="pinInput" type="password" autocomplete="current-password" required placeholder="••••" /></div>' +
+          '<button class="btn primary" type="submit" id="loginBtn" style="width:100%;margin-top:16px;min-height:50px;font-size:16px">دخول لوحة التحكم</button>' +
+          "</form>"
+        : '<button class="btn primary" type="button" onclick="window.parent.location.reload()" ' +
+          'style="width:100%;margin-top:16px;min-height:50px;font-size:16px">إعادة تحميل نظام HR وتسجيل الدخول</button>') +
+      '<p class="small-text muted" style="margin-top:18px">متقدم على وظيفة؟ <a href="apply.html">افتح صفحة التقديم</a></p>' +
+    "</div></div>";
+  var form = document.getElementById("loginForm");
+  if(!form) return;
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var pin = document.getElementById("pinInput").value.trim();
+    var btn = document.getElementById("loginBtn");
+    btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> جاري التحقق…';
+    api({ action:"adminData", pin:pin }).then(function(res){
+      if(res.ok){
+        state.pin = pin; state.loggedIn = true;
+        state.jobs = res.jobs || []; state.candidates = res.candidates || []; state.logs = res.logs || [];
+        state.apiWarning = (!DEMO && res.schemaVersion !== 2)
+          ? "تنبيه: نسخة Apps Script المنشورة أقدم من الواجهة؛ حدّث Code.gs وأعد نشره حتى لا تضيع الحقول الجديدة." : "";
+        showDashboard();
+      } else {
+        renderLogin(res.error || "رقم الدخول غير صحيح.");
+      }
+    });
+  });
+  setTimeout(function(){ var i = document.getElementById("pinInput"); if(i) i.focus(); }, 50);
+}
+
+/* =====================================================================
+   لوحة التحكم
+   ===================================================================== */
+var TABS = [
+  ["overview","نظرة عامة"],["jobs","الوظائف"],["pipeline","خط التوظيف"],["candidates","المرشحون"],
+  ["offers","العروض الوظيفية"],["analytics","التحليلات"],["logs","السجلات والمتابعات"]
+];
+function showDashboard(){
+  document.getElementById("loginView").classList.add("hidden");
+  document.getElementById("applyView").classList.add("hidden");
+  document.getElementById("dashboardView").classList.remove("hidden");
+  renderDashboard();
+}
+function renderDashboard(){
+  var offersCount = state.candidates.filter(hasOffer).length;
+  var counts = { jobs:state.jobs.length, candidates:state.candidates.length,
+                 offers:offersCount, logs:state.logs.length };
+  var tabsHTML = TABS.map(function(t){
+    var c = counts[t[0]];
+    return '<button class="tab" role="tab" data-action="tab" data-tab="' + t[0] + '"' +
+      ' aria-selected="' + (state.tab === t[0]) + '">' + t[1] +
+      (c != null ? '<span class="count">' + c + "</span>" : "") + "</button>";
+  }).join("");
+  var body = "";
+  if(state.tab === "overview") body = viewOverview();
+  else if(state.tab === "jobs") body = viewJobs();
+  else if(state.tab === "pipeline") body = viewPipeline();
+  else if(state.tab === "candidates") body = viewCandidates();
+  else if(state.tab === "analytics") body = viewAnalytics();
+  else if(state.tab === "offers") body = viewOffers();
+  else if(state.tab === "logs") body = viewLogs();
+
+  document.getElementById("dashboardView").innerHTML =
+    '<header class="appbar"><div class="appbar-in">' +
+      '<div class="brand"><div class="brand-mark" aria-hidden="true">م</div>' +
+      "<div><div class=\"brand-name\">" + esc(CONFIG.companyName) + "</div>" +
+      '<div class="brand-sub">لوحة تحكم التوظيف</div></div></div>' +
+      '<div class="appbar-actions">' +
+        (DEMO ? '<span class="demo-badge">وضع تجريبي</span>' : "") +
+        '<button class="bar-btn solid" data-action="copy-apply-link">نسخ رابط التقديم</button>' +
+        '<button class="bar-btn" data-action="refresh">تحديث</button>' +
+        (EMBEDDED ? "" : '<button class="bar-btn" data-action="logout">خروج</button>') +
+      "</div></div></header>" +
+    '<main class="wrap"><nav class="tabs" role="tablist">' + tabsHTML + "</nav>" +
+    (state.apiWarning ? '<div class="error-box" role="alert" style="margin-top:14px">' + esc(state.apiWarning) + "</div>" : "") +
+    body + "</main>";
+}
+function hasOffer(c){
+  return !!(num(c.offerSalary) || c.offerSentAt || c.offerStatus ||
+    ["offer_sent","offer_accepted","offer_rejected"].indexOf(c.stage) >= 0);
+}
+function countStage(stages){
+  return state.candidates.filter(function(c){ return stages.indexOf(c.stage) >= 0; }).length;
+}
+function isSameDay(a, b){
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+
+function hasScores(c){
+  return SCORE_FIELDS.some(function(f){ return num(c[f[0]]) > 0; });
+}
+function hasReplied(c){
+  if(["replied","interview_scheduled","interview_attended","no_show","evaluated",
+      "offer_sent","offer_accepted","offer_rejected","hired"].indexOf(c.stage) >= 0) return true;
+  /* مرفوض/منسحب لكن واضح إنه رد قبلها: محاولات اتصال + دليل (ميعاد/تقييم/عرض) */
+  return (c.stage === "rejected" || c.stage === "withdrawn") &&
+    num(c.contactAttempts) > 0 && (!!c.interviewAt || hasScores(c) || hasOffer(c));
+}
+function hasAttended(c){
+  if(["interview_attended","evaluated","offer_sent","offer_accepted","offer_rejected","hired"]
+      .indexOf(c.stage) >= 0) return true;
+  /* مرفوض/منسحب بعد مقابلة فعلية: فيه تقييم أو ميعاد مقابلة عدى */
+  return (c.stage === "rejected" || c.stage === "withdrawn") &&
+    (hasScores(c) || (!!c.interviewAt && new Date(c.interviewAt) < new Date()));
+}
+function viewOverview(){
+  var openJobs = state.jobs.filter(function(j){ return j.status === "open"; });
+  var headcount = openJobs.reduce(function(s,j){ return s + num(j.headcount); }, 0);
+  var hired = countStage(["hired"]);
+  var kpis = [
+    { n:openJobs.length, lbl:"وظائف مفتوحة", hint:"من إجمالي " + state.jobs.length + " وظيفة", tab:"jobs" },
+    { n:headcount, lbl:"إجمالي العدد المطلوب", hint:"في الوظائف المفتوحة" },
+    { n:state.candidates.length, lbl:"إجمالي المرشحين", hint:"كل المتقدمين", tab:"candidates" },
+    { n:state.candidates.filter(hasReplied).length,
+      lbl:"ردّوا", hint:"ردّوا أو وصلوا لمرحلة بعد الرد", cls:"good-num" },
+    { n:countStage(["no_reply"]), lbl:"مردش", hint:"محتاجين متابعة", cls:"alert-num", stage:"no_reply" },
+    { n:countStage(["interview_scheduled"]), lbl:"مقابلات مجدولة", hint:"في انتظار الميعاد", stage:"interview_scheduled" },
+    { n:state.candidates.filter(hasAttended).length,
+      lbl:"حضروا المقابلة", hint:"حضروا فعلياً أو تجاوزوا المقابلة", cls:"good-num" },
+    { n:countStage(["no_show"]), lbl:"نوشو", hint:"لم يحضروا المقابلة", cls:"bad-num", stage:"no_show" },
+    { n:state.candidates.filter(hasOffer).length, lbl:"عروض مرسلة", hint:"إجمالي العروض", tab:"offers" },
+    { n:countStage(["offer_accepted","hired"]), lbl:"قبلوا العرض", hint:"منهم " + hired + " تم تعيينهم", cls:"good-num" },
+    { n:countStage(["offer_rejected"]), lbl:"رفضوا العرض", hint:"راجع أسباب الرفض", cls:"bad-num", stage:"offer_rejected" },
+    { n:hired, lbl:"تم تعيينهم", hint:"من " + headcount + " مطلوبين", cls:"good-num", stage:"hired" }
+  ];
+  var kpiHTML = kpis.map(function(k){
+    var attrs = k.stage ? ' data-action="kpi-stage" data-stage="' + k.stage + '"'
+              : k.tab ? ' data-action="tab" data-tab="' + k.tab + '"' : "";
+    var tag = attrs ? "button" : "div";
+    return "<" + tag + ' class="kpi ' + (k.cls || "") + '"' + attrs + ">" +
+      '<div class="num">' + k.n + '</div><div class="lbl">' + k.lbl + "</div>" +
+      '<div class="hint">' + esc(k.hint) + "</div></" + tag + ">";
+  }).join("");
+
+  var maxStage = Math.max(1, Math.max.apply(null, STAGES.map(function(s){ return countStage([s[0]]); })));
+  var funnel = STAGES.map(function(s){
+    var n = countStage([s[0]]);
+    return '<div class="funnel-row"><span>' + s[1] + '</span>' +
+      '<span class="funnel-track"><span class="funnel-fill" style="display:block;width:' +
+      Math.round(n / maxStage * 100) + '%"></span></span><span class="n">' + n + "</span></div>";
+  }).join("");
+
+  var today = new Date(), tomorrow = new Date(Date.now() + 864e5);
+  var upcoming = state.candidates.filter(function(c){
+    if(c.stage !== "interview_scheduled" || !c.interviewAt) return false;
+    var d = new Date(c.interviewAt);
+    return isSameDay(d, today) || isSameDay(d, tomorrow);
+  }).sort(function(a,b){ return new Date(a.interviewAt) - new Date(b.interviewAt); });
+  var alertsHTML = upcoming.length ? upcoming.map(function(c){
+    var d = new Date(c.interviewAt);
+    var when = (isSameDay(d, today) ? "النهارده" : "بكرة") + " – " +
+      d.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"});
+    return '<button class="alert-item" data-action="open-candidate" data-id="' + esc(c.id) + '">' +
+      '<span class="alert-ico" aria-hidden="true">🗓️</span><span>' +
+      '<span class="who">' + esc(c.name) + '</span> – ' + esc(c.jobTitle || "") +
+      '<br><span class="when">مقابلة ' + when +
+      (c.interviewer ? " مع " + esc(c.interviewer) : "") + "</span></span></button>";
+  }).join("") : '<p class="muted">مفيش مقابلات النهارده أو بكرة.</p>';
+
+  var noReply = state.candidates.filter(function(c){ return c.stage === "no_reply"; })
+    .sort(function(a,b){ return num(a.contactAttempts) - num(b.contactAttempts); });
+  var followHTML = noReply.length ? noReply.map(function(c){
+    return '<button class="alert-item" data-action="open-candidate" data-id="' + esc(c.id) + '">' +
+      '<span class="alert-ico" aria-hidden="true">📞</span><span>' +
+      '<span class="who">' + esc(c.name) + '</span> – ' + esc(c.jobTitle || "") +
+      '<br><span class="when">محاولات الاتصال: ' + num(c.contactAttempts) +
+      (num(c.contactAttempts) >= 3 ? " – وصل للحد الأقصى (3+)" : " – حاول تاني") +
+      ' · <span class="ltr">' + esc(c.phone) + "</span></span></span></button>";
+  }).join("") : '<p class="muted">مفيش مرشحين «مردش» محتاجين متابعة دلوقتي.</p>';
+
+  var progress = state.jobs.map(function(j){
+    var apps = state.candidates.filter(function(c){ return c.jobId === j.id; }).length;
+    var h = state.candidates.filter(function(c){ return c.jobId === j.id && c.stage === "hired"; }).length;
+    var need = num(j.headcount) || 0;
+    var pct = need ? Math.min(100, Math.round(h / need * 100)) : 0;
+    return '<div class="progress-row"><div class="progress-top">' +
+      "<span><strong>" + esc(j.title) + '</strong> <span class="badge job-' + esc(j.status) + '">' +
+      esc(JOB_STATUS[j.status] || j.status) + "</span></span>" +
+      '<span class="muted">اتعيّن ' + h + " من " + need + " · " + apps + " متقدم</span></div>" +
+      '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div></div>';
+  }).join("") || '<p class="muted">لسه مفيش وظائف. ضيف أول وظيفة من تبويب «الوظائف».</p>';
+
+  var breaches = slaBreaches();
+  var slaHTML = breaches.length ? breaches.slice(0,8).map(function(c){
+    var info = slaInfo(c);
+    return '<button class="alert-item" data-action="open-candidate" data-id="' + esc(c.id) + '">' +
+      '<span class="alert-ico" aria-hidden="true">⏰</span><span>' +
+      '<span class="who">' + esc(c.name) + '</span> – ' + esc(c.jobTitle || "") +
+      '<br><span class="when">' + esc(STAGE_LABEL[c.stage] || c.stage) +
+      ' من <span class="sla-bad">' + info.age + ' يوم</span> (الحد ' + info.limit + ' أيام)</span></span></button>';
+  }).join("") : '<p class="muted">مفيش تجاوزات SLA حاليًا. أحسنت!</p>';
+
+  return '<div class="kpi-grid">' + kpiHTML + "</div>" +
+    '<div class="cols-2">' +
+      '<section class="panel"><h2>تنبيهات المقابلات</h2><p class="sub">مقابلات النهارده وبكرة</p>' + alertsHTML + "</section>" +
+      '<section class="panel"><h2>متابعات «مردش»</h2><p class="sub">مرشحين محتاجين محاولة اتصال جديدة</p>' + followHTML + "</section>" +
+    "</div>" +
+    '<section class="panel" style="margin-top:16px"><h2>تجاوزات SLA (' + breaches.length + ')</h2>' +
+      '<p class="sub">مرشحون قعدوا في مرحلتهم أطول من الحد المستهدف — تجربة المرشح بتتأثر بالتأخير</p>' + slaHTML + "</section>" +
+    '<div class="cols-2">' +
+      '<section class="panel"><h2>مسار المرشحين</h2><p class="sub">عدد المرشحين في كل مرحلة</p>' + funnel + "</section>" +
+      '<section class="panel"><h2>تقدّم التعيين لكل وظيفة</h2><p class="sub">المعيّنين مقابل العدد المطلوب</p>' + progress + "</section>" +
+    "</div>";
+}
+
+function viewJobs(){
+  var head = '<div class="section-head"><h2>الوظائف</h2><span class="spacer"></span>' +
+    '<button class="btn" data-action="export-jobs">تصدير CSV</button>' +
+    '<button class="btn primary" data-action="new-job">+ وظيفة جديدة</button></div>';
+  if(!state.jobs.length){
+    return head + '<div class="empty"><strong>لسه مفيش وظائف</strong>ضيف أول وظيفة وهتظهر فوراً في صفحة التقديم.</div>';
+  }
+  var cards = state.jobs.map(function(j){
+    var apps = state.candidates.filter(function(c){ return c.jobId === j.id; }).length;
+    var h = state.candidates.filter(function(c){ return c.jobId === j.id && c.stage === "hired"; }).length;
+    return '<article class="job-card">' +
+      '<div class="cand-top"><h3>' + esc(j.title) + '</h3>' +
+      '<span class="badge job-' + esc(j.status) + '">' + esc(JOB_STATUS[j.status] || j.status) + "</span></div>" +
+      '<div class="meta"><span>' + esc(j.department || "—") + "</span><span>" + esc(j.location || "—") +
+      "</span><span>" + esc(j.type || "—") + "</span></div>" +
+      '<div class="meta"><span>الأولوية: <b>' + esc(PRIORITY[j.priority] || "عادية") + "</b></span>" +
+      "<span>الاعتماد: <b>" + esc(APPROVAL[j.approvalStatus] || "معتمدة") + "</b></span>" +
+      (j.hiringManager ? "<span>مدير التوظيف: <b>" + esc(j.hiringManager) + "</b></span>" : "") +
+      (j.targetDate ? "<span>التاريخ المستهدف: <b>" + fmtDate(j.targetDate) + "</b></span>" : "") + "</div>" +
+      '<div class="meta"><span>العدد المطلوب: <b>' + num(j.headcount) + "</b></span>" +
+      "<span>المتقدمين: <b>" + apps + "</b></span><span>اتعيّن: <b>" + h + "</b></span></div>" +
+      '<div class="salary">' + salaryRange(j) + (j.salaryNote && (num(j.salaryMin) || num(j.salaryMax)) ? ' <span class="muted small-text">' + esc(j.salaryNote) + "</span>" : "") + "</div>" +
+      (j.customQuestion ? '<div class="small-text muted">سؤال مخصص: ' + esc(j.customQuestion) + "</div>" : "") +
+      '<div class="card-actions">' +
+        '<button class="btn small" data-action="copy-job-link" data-id="' + esc(j.id) + '">نسخ رابط التقديم</button>' +
+        '<button class="btn small" data-action="job-candidates" data-id="' + esc(j.id) + '">المتقدمين (' + apps + ")</button>" +
+        '<button class="btn small" data-action="edit-job" data-id="' + esc(j.id) + '">تعديل</button>' +
+        '<button class="btn small danger" data-action="delete-job" data-id="' + esc(j.id) + '">حذف</button>' +
+      "</div></article>";
+  }).join("");
+  return head + '<div class="cards-grid">' + cards + "</div>";
+}
+
+function viewPipeline(){
+  var cols = STAGES.filter(function(st){ return TERMINAL_STAGES.indexOf(st[0]) < 0 || st[0] === "hired"; });
+  var head = '<div class="section-head"><h2>خط التوظيف (Pipeline)</h2><span class="spacer"></span>' +
+    '<span class="muted small-text">انقل المرشح من القائمة أسفل بطاقته، أو افتح ملفه للتفاصيل</span></div>';
+  var board = cols.map(function(st){
+    var list = state.candidates.filter(function(c){ return c.stage === st[0]; })
+      .sort(function(a,b){ return stageAgeDays(b) - stageAgeDays(a); });
+    var cards = list.map(function(c){
+      var info = slaInfo(c);
+      var opts = STAGES.map(function(o){
+        return '<option value="' + o[0] + '"' + (c.stage === o[0] ? " selected" : "") + ">" + o[1] + "</option>";
+      }).join("");
+      return '<div class="kcard"><div class="nm">' + esc(c.name) + "</div>" +
+        '<div class="muted small-text">' + esc(c.jobTitle || "") + "</div>" +
+        '<div class="small-text">في المرحلة من ' + stageAgeDays(c) + " يوم" +
+        (info && info.breached ? ' · <span class="sla-bad">تجاوز SLA</span>' : "") + "</div>" +
+        (c.screeningScore !== "" && c.screeningScore != null ? '<div class="small-text">فرز: <b>' + esc(c.screeningScore) + "/100</b></div>" : "") +
+        tagsHTML(c) +
+        '<label class="small-text muted">نقل إلى<select data-move-candidate="' + esc(c.id) + '">' + opts + "</select></label>" +
+        '<div class="card-actions"><button class="btn small" data-action="open-candidate" data-id="' + esc(c.id) + '">فتح الملف</button>' +
+        '<a class="btn small wa" target="_blank" rel="noopener" href="https://wa.me/' + normalizePhone(c.phone) + '">واتساب</a></div></div>';
+    }).join("") || '<p class="muted small-text">لا أحد هنا</p>';
+    return '<section class="kcol"><h3>' + st[1] + "<span>" + list.length + "</span></h3>" + cards + "</section>";
+  }).join("");
+  return head + '<div class="kanban">' + board + "</div>";
+}
+
+function viewAnalytics(){
+  var f = funnelStats();
+  var steps = [
+    ["إجمالي المتقدمين", f.total, 100],
+    ["ردّوا / تفاعلوا", f.replied, pct(f.replied, f.total)],
+    ["حضروا مقابلة", f.interviewed, pct(f.interviewed, f.total)],
+    ["وصلهم عرض", f.offers, pct(f.offers, f.total)],
+    ["قبلوا العرض", f.accepted, pct(f.accepted, f.total)],
+    ["تم تعيينهم", f.hired, pct(f.hired, f.total)]
+  ];
+  var funnelHTML = steps.map(function(st){
+    return '<div class="bar-row"><span>' + st[0] + '</span><span class="funnel-track">' +
+      '<span class="funnel-fill" style="display:block;width:' + st[2] + '%"></span></span>' +
+      "<span><b>" + st[1] + "</b> (" + st[2] + "٪)</span></div>";
+  }).join("");
+  var conv = [
+    ["تقديم ← رد", pct(f.replied, f.total)],
+    ["رد ← مقابلة", pct(f.interviewed, f.replied)],
+    ["مقابلة ← عرض", pct(f.offers, f.interviewed)],
+    ["عرض ← قبول", pct(f.accepted, f.offers)],
+    ["قبول ← تعيين", pct(f.hired, f.accepted)]
+  ].map(function(x){ return '<div class="bar-row"><span>' + x[0] + '</span><span class="funnel-track">' +
+    '<span class="funnel-fill" style="display:block;width:' + x[1] + '%"></span></span><span><b>' + x[1] + "٪</b></span></div>"; }).join("");
+  var srcRows = sourceStats().map(function(x){
+    return "<tr><td data-label=\"المصدر\"><strong>" + esc(x.source) + "</strong></td>" +
+      '<td data-label="متقدمون">' + x.total + '</td><td data-label="ردّوا">' + x.replied + " (" + pct(x.replied,x.total) + "٪)</td>" +
+      '<td data-label="مقابلات">' + x.interviewed + '</td><td data-label="عروض">' + x.offers + "</td>" +
+      '<td data-label="تعيينات">' + x.hired + " (" + pct(x.hired,x.total) + "٪)</td></tr>";
+  }).join("") || '<tr><td>لا بيانات بعد</td></tr>';
+  var breaches = slaBreaches();
+  var tth = timeToHireDays();
+  var jobRows = state.jobs.map(function(j){
+    var list = state.candidates.filter(function(c){ return c.jobId === j.id; });
+    var jf = funnelStats(list);
+    var overdue = j.targetDate && new Date(j.targetDate) < new Date() && jf.hired < num(j.headcount);
+    return "<tr><td data-label=\"الوظيفة\"><strong>" + esc(j.title) + "</strong></td>" +
+      '<td data-label="متقدمون">' + jf.total + '</td><td data-label="مقابلات">' + jf.interviewed + "</td>" +
+      '<td data-label="تعيينات">' + jf.hired + " / " + num(j.headcount) + "</td>" +
+      '<td data-label="المستهدف">' + (j.targetDate ? fmtDate(j.targetDate) : "—") +
+      (overdue ? ' <span class="sla-bad">متأخر</span>' : "") + "</td></tr>";
+  }).join("") || '<tr><td>لا وظائف بعد</td></tr>';
+  return '<div class="section-head"><h2>تحليلات التوظيف</h2></div>' +
+    '<div class="kpi-grid">' +
+      '<div class="kpi"><div class="num">' + (tth == null ? "—" : tth) + '</div><div class="lbl">متوسط أيام التقديم حتى التعيين</div><div class="hint">من تاريخ التقديم لسجل التعيين</div></div>' +
+      '<div class="kpi alert-num"><div class="num">' + breaches.length + '</div><div class="lbl">تجاوزات SLA حالية</div><div class="hint">مرشحون تجاوزوا حد مرحلتهم</div></div>' +
+      '<div class="kpi good-num"><div class="num">' + pct(f.hired, f.total) + '٪</div><div class="lbl">نسبة التعيين من المتقدمين</div><div class="hint">' + f.hired + " من " + f.total + "</div></div>" +
+      '<div class="kpi"><div class="num">' + pct(f.accepted, f.offers) + '٪</div><div class="lbl">نسبة قبول العروض</div><div class="hint">' + f.accepted + " من " + f.offers + " عرض</div></div>" +
+      (function(){ var q = state.candidates.filter(function(c){ return num(c.quality90) > 0; });
+        var avg = q.length ? Math.round(q.reduce(function(a,c){ return a + num(c.quality90); },0) / q.length * 10) / 10 : null;
+        var ret = state.candidates.filter(function(c){ return c.retained90 === "yes" || c.retained90 === "no"; });
+        var retPct = ret.length ? pct(ret.filter(function(c){ return c.retained90 === "yes"; }).length, ret.length) : null;
+        return '<div class="kpi good-num"><div class="num">' + (avg == null ? "—" : avg + "/5") + '</div><div class="lbl">جودة التعيين بعد 90 يومًا</div><div class="hint">' +
+          q.length + " تقييم" + (retPct == null ? "" : " · استمرار " + retPct + "٪") + "</div></div>"; })() +
+    "</div>" +
+    '<div class="cols-2">' +
+      '<section class="panel"><h2>قمع التوظيف</h2><p class="sub">من التقديم حتى التعيين</p>' + funnelHTML + "</section>" +
+      '<section class="panel"><h2>تحويل المراحل</h2><p class="sub">أين يتسرب المرشحون؟</p>' + conv + "</section>" +
+    "</div>" +
+    '<section class="panel" style="margin-top:16px"><h2>فعالية المصادر</h2><p class="sub">أي مصدر يجلب مرشحين يصلون للتعيين فعلًا؟</p>' +
+      '<div class="table-card"><table><thead><tr><th>المصدر</th><th>متقدمون</th><th>ردّوا</th><th>مقابلات</th><th>عروض</th><th>تعيينات</th></tr></thead><tbody>' +
+      srcRows + "</tbody></table></div></section>" +
+    '<section class="panel" style="margin-top:16px"><h2>تقدّم كل وظيفة</h2><p class="sub">مقابل العدد المطلوب والتاريخ المستهدف</p>' +
+      '<div class="table-card"><table><thead><tr><th>الوظيفة</th><th>متقدمون</th><th>مقابلات</th><th>تعيينات</th><th>المستهدف</th></tr></thead><tbody>' +
+      jobRows + "</tbody></table></div></section>";
+}
+
+function filteredCandidates(){
+  var q = state.candSearch.trim().toLowerCase()
+    .replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); });
+  return state.candidates.filter(function(c){
+    if(state.candJob && c.jobId !== state.candJob) return false;
+    if(state.candStage && c.stage !== state.candStage) return false;
+    if(state.candPool === "pool" && !(c.talentPool === true || c.talentPool === "true" || c.talentPool === "نعم")) return false;
+    if(state.candMinScreen !== "" && num(c.screeningScore) < num(state.candMinScreen)) return false;
+    if(q){
+      var hay = (c.name + " " + c.phone + " " + (c.email || "") + " " + (c.city || "") + " " + (c.tags || "") + " " + (c.skills || "") + " " + (c.jobTitle || "") + " " + (c.source || "")).toLowerCase();
+      if(hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  }).sort(function(a,b){ return new Date(b.createdAt) - new Date(a.createdAt); });
+}
+function viewCandidates(){
+  var jobOpts = '<option value="">كل الوظائف</option>' + state.jobs.map(function(j){
+    return '<option value="' + esc(j.id) + '"' + (state.candJob === j.id ? " selected" : "") + ">" + esc(j.title) + "</option>";
+  }).join("");
+  var stageOpts = '<option value="">كل المراحل</option>' + STAGES.map(function(s){
+    return '<option value="' + s[0] + '"' + (state.candStage === s[0] ? " selected" : "") + ">" + s[1] + "</option>";
+  }).join("");
+  var list = filteredCandidates();
+  var head = '<div class="section-head"><h2>المرشحون</h2><span class="spacer"></span>' +
+    '<button class="btn" data-action="export-candidates">تصدير CSV</button></div>' +
+    '<div class="toolbar">' +
+      '<div class="field grow"><label for="candSearch">بحث بالاسم أو الموبايل أو الإيميل</label>' +
+      '<input type="search" id="candSearch" value="' + esc(state.candSearch) + '" placeholder="اكتب للبحث…" /></div>' +
+      '<div class="field"><label for="candJobFilter">الوظيفة</label><select id="candJobFilter">' + jobOpts + "</select></div>" +
+      '<div class="field"><label for="candStageFilter">المرحلة</label><select id="candStageFilter">' + stageOpts + "</select></div>" +
+      '<div class="field"><label for="candPoolFilter">المخزون</label><select id="candPoolFilter">' +
+        '<option value="">الكل</option><option value="pool"' + (state.candPool === "pool" ? " selected" : "") + '>مخزون المواهب فقط</option></select></div>' +
+      '<div class="field"><label for="candMinScreen">فرز لا يقل عن</label>' +
+        '<input type="number" id="candMinScreen" min="0" max="100" value="' + esc(state.candMinScreen) + '" placeholder="0-100" /></div>' +
+      '<div class="field"><label>عروض محفوظة</label><div style="display:flex;gap:6px">' +
+        '<button class="btn small" data-action="save-view">حفظ العرض</button>' +
+        '<button class="btn small" data-action="load-view">فتح المحفوظ</button></div></div>' +
+    "</div>" +
+    '<p class="muted small-text">عرض ' + list.length + " من " + state.candidates.length + " مرشح</p>";
+  if(!list.length){
+    return head + '<div class="empty"><strong>مفيش مرشحين مطابقين</strong>جرّب تغيّر البحث أو الفلاتر، أو شارك رابط التقديم.</div>';
+  }
+  var cards = list.map(function(c){
+    var initial = (c.name || "؟").trim().charAt(0);
+    return '<article class="cand-card">' +
+      '<div class="cand-top"><div class="cand-head"><div class="avatar" aria-hidden="true">' + esc(initial) + "</div>" +
+      "<div><h3>" + esc(c.name) + '</h3><div class="muted small-text">' + esc(c.jobTitle || "") + "</div></div></div>" +
+      stageBadge(c.stage) + "</div>" +
+      '<div class="meta"><span class="ltr">' + esc(c.phone) + "</span>" +
+      (c.city ? "<span>" + esc(c.city) + "</span>" : "") +
+      (c.experienceYears !== "" && c.experienceYears != null ? "<span>خبرة " + esc(c.experienceYears) + " سنة</span>" : "") +
+      (num(c.expectedSalary) ? "<span>متوقع: <b>" + money(c.expectedSalary) + "</b></span>" : "") + "</div>" +
+      (c.interviewAt && c.stage === "interview_scheduled"
+        ? '<div class="small-text">🗓️ مقابلة: <strong>' + fmtDateTime(c.interviewAt) + "</strong></div>" : "") +
+      (num(c.contactAttempts) ? '<div class="small-text muted">محاولات الاتصال: ' + num(c.contactAttempts) + "</div>" : "") +
+      (avgScore(c) ? "<div>" + starsHTML(avgScore(c)) + "</div>" : "") +
+      (c.skills ? '<div class="small-text">المهارات: ' + esc(c.skills) + "</div>" : "") +
+      (tagsHTML(c) ? "<div>" + tagsHTML(c) + "</div>" : "") +
+      '<div class="small-text muted">في المرحلة من ' + stageAgeDays(c) + " يوم" +
+      (slaInfo(c) && slaInfo(c).breached ? ' · <span class="sla-bad">تجاوز SLA</span>' : "") +
+      (c.screeningScore !== "" && c.screeningScore != null ? " · فرز: <b>" + esc(c.screeningScore) + "/100</b>" : "") + "</div>" +
+      '<div class="card-actions">' +
+        '<button class="btn small primary" data-action="open-candidate" data-id="' + esc(c.id) + '">فتح الملف والمتابعة</button>' +
+        '<a class="btn small wa" target="_blank" rel="noopener" href="https://wa.me/' + normalizePhone(c.phone) + '">واتساب</a>' +
+      "</div></article>";
+  }).join("");
+  return head + '<div class="cards-grid">' + cards + "</div>";
+}
+
+function viewOffers(){
+  var list = state.candidates.filter(hasOffer)
+    .sort(function(a,b){ return new Date(b.offerSentAt || b.updatedAt) - new Date(a.offerSentAt || a.updatedAt); });
+  var head = '<div class="section-head"><h2>العروض الوظيفية</h2><span class="spacer"></span>' +
+    '<button class="btn" data-action="export-offers">تصدير العروض CSV</button></div>';
+  if(!list.length){
+    return head + '<div class="empty"><strong>لسه مفيش عروض وظيفية</strong>لما تبعت عرض لمرشح من ملفه هيظهر هنا.</div>';
+  }
+  var rows = list.map(function(c){
+    var status = c.offerStatus || (c.stage === "offer_accepted" || c.stage === "hired" ? "accepted"
+      : c.stage === "offer_rejected" ? "rejected" : "sent");
+    return "<tr>" +
+      '<td data-label="المرشح"><strong>' + esc(c.name) + '</strong><br><span class="muted small-text ltr">' + esc(c.phone) + "</span></td>" +
+      '<td data-label="الوظيفة">' + esc(c.jobTitle || "") + "</td>" +
+      '<td data-label="راتب العرض"><span class="salary">' + money(c.offerSalary) + "</span></td>" +
+      '<td data-label="تاريخ الإرسال">' + fmtDate(c.offerSentAt) + "</td>" +
+      '<td data-label="الحالة"><span class="badge offer-' + esc(status) + '">' + esc(OFFER_STATUS[status] || status) + "</span></td>" +
+      '<td data-label="اعتماد العرض">' + esc(OFFER_APPROVAL[c.offerApprovalStatus || ""] || "—") +
+        (c.offerApprovedBy ? "<br><span class=\"muted small-text\">" + esc(c.offerApprovedBy) + "</span>" : "") + "</td>" +
+      '<td data-label="سبب الرفض">' + (status === "rejected" ? esc(c.reason || "—") : "—") + "</td>" +
+      '<td class="cell-action"><button class="btn small" data-action="open-candidate" data-id="' + esc(c.id) + '">فتح الملف</button></td>' +
+    "</tr>";
+  }).join("");
+  return head + '<div class="table-card"><table><thead><tr>' +
+    "<th>المرشح</th><th>الوظيفة</th><th>راتب العرض</th><th>تاريخ الإرسال</th><th>الحالة</th><th>اعتماد العرض</th><th>سبب الرفض</th><th></th>" +
+    "</tr></thead><tbody>" + rows + "</tbody></table></div>";
+}
+
+function viewLogs(){
+  var q = state.logSearch.trim().toLowerCase();
+  var list = state.logs.filter(function(l){
+    if(!q) return true;
+    return (l.candidateName + " " + l.note + " " + (LOG_TYPE[l.type] || l.type)).toLowerCase().indexOf(q) >= 0;
+  }).sort(function(a,b){ return new Date(b.createdAt) - new Date(a.createdAt); });
+  var head = '<div class="section-head"><h2>السجلات والمتابعات</h2><span class="spacer"></span>' +
+    '<button class="btn" data-action="export-logs">تصدير CSV</button></div>' +
+    '<div class="toolbar"><div class="field grow"><label for="logSearch">بحث في السجلات</label>' +
+    '<input type="search" id="logSearch" value="' + esc(state.logSearch) + '" placeholder="اسم مرشح أو كلمة من الملاحظة…" /></div></div>';
+  if(!list.length){
+    return head + '<div class="empty"><strong>مفيش سجلات مطابقة</strong>كل تغيير حالة أو متابعة هيتسجل هنا تلقائياً.</div>';
+  }
+  var icons = { application:"📥", stage:"🔀", followup:"📞", note:"📝", offer:"✉️", job:"💼" };
+  var items = list.map(function(l){
+    return '<div class="log-item"><div class="log-dot" aria-hidden="true">' + (icons[l.type] || "•") + "</div>" +
+      '<div><span class="who">' + esc(l.candidateName || "") + "</span> " +
+      '<span class="badge">' + esc(LOG_TYPE[l.type] || l.type) + "</span>" +
+      "<div>" + esc(l.note) + '</div><div class="when">' + fmtDateTime(l.createdAt) + "</div></div></div>";
+  }).join("");
+  return head + '<section class="panel">' + items + "</section>";
+}
+
+/* =====================================================================
+   النوافذ (Modals)
+   ===================================================================== */
+function openModal(html){
+  document.getElementById("modalRoot").innerHTML =
+    '<div class="overlay" data-action="overlay"><div class="modal" role="dialog" aria-modal="true">' + html + "</div></div>";
+  document.body.style.overflow = "hidden";
+}
+var confirmResolve = null;
+function closeModal(){
+  document.getElementById("modalRoot").innerHTML = "";
+  document.body.style.overflow = "";
+  if(confirmResolve){ var r = confirmResolve; confirmResolve = null; r(false); }
+}
+function confirmDialog(title, msg, okLabel){
+  return new Promise(function(resolve){
+    confirmResolve = resolve;
+    openModal('<div class="modal-head"><h2>' + esc(title) + "</h2></div>" +
+      "<p>" + esc(msg) + "</p>" +
+      '<div class="modal-foot"><span class="spacer"></span>' +
+      '<button class="btn" id="confirmNo">إلغاء</button>' +
+      '<button class="btn danger" id="confirmYes">' + esc(okLabel || "تأكيد") + "</button></div>");
+    document.getElementById("confirmNo").onclick = function(){ closeModal(); };
+    document.getElementById("confirmYes").onclick = function(){
+      var r = confirmResolve; confirmResolve = null; closeModal(); if(r) r(true);
+    };
+  });
+}
+function field(label, inner, full, help){
+  /* اربط الـ label بالحقل (for/id) عشان قارئات الشاشة والضغط على العنوان */
+  var idMatch = inner.indexOf("file-drop") >= 0 ? null : inner.match(/\bid="([^"]+)"/);
+  var nameMatch = inner.match(/\bname="([^"]+)"/);
+  var fieldId = idMatch ? idMatch[1] : (nameMatch ? "f_" + nameMatch[1] : "");
+  if(fieldId && !idMatch){
+    inner = inner.replace(/<(input|select|textarea)\b/, '<$1 id="' + fieldId + '"');
+  }
+  return '<div class="field' + (full ? " full" : "") + '"><label' +
+    (fieldId ? ' for="' + fieldId + '"' : "") + ">" + label + "</label>" + inner +
+    (help ? '<span class="help">' + help + "</span>" : "") + "</div>";
+}
+function textInput(name, value, attrs){
+  return '<input type="text" name="' + name + '" value="' + esc(value == null ? "" : value) + '" ' + (attrs || "") + " />";
+}
+function selectInput(name, options, value){
+  var opts = options.map(function(o){
+    var v = Array.isArray(o) ? o[0] : o, l = Array.isArray(o) ? o[1] : o;
+    return '<option value="' + esc(v) + '"' + (String(value) === String(v) ? " selected" : "") + ">" + esc(l) + "</option>";
+  }).join("");
+  return '<select name="' + name + '">' + opts + "</select>";
+}
+
+function openJobEditor(job){
+  var j = job || { id:"", title:"", department:"", location:"", type:"دوام كامل", headcount:1,
+    salaryMin:"", salaryMax:"", salaryNote:"", status:"open", description:"", requirements:"", customQuestion:"",
+    priority:"normal", hiringManager:"", targetDate:"", approvalStatus:"approved" };
+  openModal(
+    '<div class="modal-head"><h2>' + (j.id ? "تعديل وظيفة" : "وظيفة جديدة") + "</h2>" +
+    '<button class="icon-btn" data-action="close-modal" aria-label="إغلاق">✕</button></div>' +
+    '<form id="jobForm"><input type="hidden" name="id" value="' + esc(j.id) + '" />' +
+    '<div class="form-grid">' +
+      field('المسمى الوظيفي <span class="req">*</span>', textInput("title", j.title, "required")) +
+      field("القسم / الإدارة", textInput("department", j.department)) +
+      field("مكان العمل", textInput("location", j.location, 'placeholder="مثال: القاهرة – مدينة نصر"')) +
+      field("نوع الدوام", selectInput("type",
+        ["دوام كامل","دوام جزئي","دوام كامل – شفتات","عن بُعد","هجين","تدريب"], j.type)) +
+      field('العدد المطلوب <span class="req">*</span>',
+        '<input type="number" name="headcount" min="1" step="1" required value="' + esc(j.headcount) + '" />') +
+      field("حالة الوظيفة", selectInput("status",
+        [["open","مفتوحة – بتقبل تقديمات"],["paused","موقوفة مؤقتاً"],["closed","مغلقة"]], j.status)) +
+      field("الراتب من (ج.م.)", '<input type="number" name="salaryMin" min="0" step="100" value="' + esc(j.salaryMin) + '" />') +
+      field("الراتب إلى (ج.م.)", '<input type="number" name="salaryMax" min="0" step="100" value="' + esc(j.salaryMax) + '" />') +
+      field("ملاحظة الراتب", textInput("salaryNote", j.salaryNote, 'placeholder="مثال: + حوافز شهرية"'), true) +
+      '<div class="form-section" style="grid-column:1/-1">طلب التوظيف (Requisition)</div>' +
+      field("الأولوية", selectInput("priority",
+        [["urgent","عاجلة"],["high","عالية"],["normal","عادية"],["low","منخفضة"]], j.priority || "normal")) +
+      field("مدير التوظيف المسؤول", textInput("hiringManager", j.hiringManager || "")) +
+      field("التاريخ المستهدف لاكتمال التعيين",
+        '<input type="date" name="targetDate" value="' + esc(toLocalDate(j.targetDate)) + '" />') +
+      field("حالة الاعتماد", selectInput("approvalStatus",
+        [["approved","معتمدة – تظهر للمتقدمين"],["pending","بانتظار الاعتماد – مخفية"],["rejected","مرفوضة – مخفية"]],
+        j.approvalStatus || "approved"), false,
+        "الوظيفة غير المعتمدة لا تظهر في صفحة التقديم حتى لو حالتها مفتوحة.") +
+      field("وصف الوظيفة", '<textarea name="description">' + esc(j.description) + "</textarea>", true) +
+      field("كفاءات المقابلة الأساسية (4-6، افصل بفاصلة)", textInput("competencies", j.competencies || "",
+        'placeholder="مثال: دقة محاسبية، Excel، تواصل، التزام بالمواعيد"'), true,
+        "تظهر كمرجع في بطاقة تقييم مرشحي هذه الوظيفة لتوحيد المقابلة المنظمة.") +
+      field("المتطلبات", '<textarea name="requirements">' + esc(j.requirements) + "</textarea>", true) +
+      field("سؤال مخصص للمتقدمين", textInput("customQuestion", j.customQuestion,
+        'placeholder="مثال: إيه البرامج اللي اشتغلت عليها؟"'), true,
+        "هيظهر في نموذج التقديم الخاص بالوظيفة دي بس. سيبه فاضي لو مش محتاجه.") +
+    "</div>" +
+    '<div class="modal-foot">' +
+      (j.id ? '<button type="button" class="btn" data-action="copy-job-link" data-id="' + esc(j.id) + '">نسخ رابط التقديم</button>' : "") +
+      '<span class="spacer"></span>' +
+      '<button type="button" class="btn" data-action="close-modal">إلغاء</button>' +
+      '<button type="submit" class="btn primary" id="jobSaveBtn">حفظ الوظيفة</button>' +
+    "</div></form>");
+  document.getElementById("jobForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var fd = new FormData(ev.target);
+    var payloadJob = {
+      id:fd.get("id"), title:String(fd.get("title")).trim(), department:String(fd.get("department")).trim(),
+      location:String(fd.get("location")).trim(), type:fd.get("type"),
+      headcount:num(fd.get("headcount")) || 1,
+      salaryMin:fd.get("salaryMin") === "" ? "" : num(fd.get("salaryMin")),
+      salaryMax:fd.get("salaryMax") === "" ? "" : num(fd.get("salaryMax")),
+      salaryNote:String(fd.get("salaryNote")).trim(), status:fd.get("status"),
+      description:String(fd.get("description")).trim(), requirements:String(fd.get("requirements")).trim(),
+      customQuestion:String(fd.get("customQuestion")).trim(),
+      competencies:String(fd.get("competencies") || "").trim(),
+      priority:fd.get("priority") || "normal",
+      hiringManager:String(fd.get("hiringManager") || "").trim(),
+      targetDate:fd.get("targetDate") || "",
+      approvalStatus:fd.get("approvalStatus") || "approved"
+    };
+    if(payloadJob.salaryMin !== "" && payloadJob.salaryMax !== "" &&
+       payloadJob.salaryMin > payloadJob.salaryMax){
+      toast("الراتب «من» أكبر من الراتب «إلى». راجع الأرقام قبل الحفظ.");
+      return;
+    }
+    var btn = document.getElementById("jobSaveBtn");
+    btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> جاري الحفظ…';
+    api({ action:"saveJob", pin:state.pin, job:payloadJob, expectedUpdatedAt:(j && j.updatedAt) || "" }).then(function(res){
+      if(res.ok){
+        closeModal(); toast("اتحفظت الوظيفة بنجاح");
+        reloadAdmin().then(renderDashboard);
+      } else {
+        btn.disabled = false; btn.textContent = "حفظ الوظيفة";
+        toast(res.error || "حصلت مشكلة أثناء الحفظ");
+      }
+    });
+  });
+}
+
+/* ---------- ملف المرشح ---------- */
+function reasonOptions(stage, current){
+  var list = (REASONS[stage] || []).slice();
+  if(current && list.indexOf(current) < 0) list.unshift(current);
+  return ['<option value="">— بدون سبب —</option>'].concat(list.map(function(r){
+    return '<option value="' + esc(r) + '"' + (current === r ? " selected" : "") + ">" + esc(r) + "</option>";
+  })).join("");
+}
+function waTemplates(c, interviewAt, offerSalary){
+  var first = (c.name || "").trim().split(/\s+/)[0] || "";
+  var company = CONFIG.companyName;
+  var when = interviewAt ? "يوم " + fmtDateTime(interviewAt) : "في الميعاد المتفق عليه";
+  return {
+    invite: "أهلاً " + first + "، معاك فريق التوظيف في " + company + ".\n" +
+      "يسعدنا دعوتك لمقابلة عمل لوظيفة «" + (c.jobTitle || "") + "» " + when + ".\n" +
+      "من فضلك أكّد حضورك بالرد على الرسالة دي. بالتوفيق!",
+    confirm: "أهلاً " + first + "، بنأكد معاك ميعاد مقابلة وظيفة «" + (c.jobTitle || "") +
+      "» في " + company + " " + when + ".\nفي انتظارك، ولو حصل أي ظرف بلغنا قبلها.",
+    followup: "أهلاً " + first + "، معاك فريق التوظيف في " + company + " بخصوص تقديمك على وظيفة «" +
+      (c.jobTitle || "") + "».\nحاولنا نتواصل معاك وحابين نعرف إذا كنت لسه مهتم بالوظيفة. رد علينا وقت ما يناسبك.",
+    offer: "أهلاً " + first + "، مبروك! يسعدنا في " + company + " نقدملك عرض عمل لوظيفة «" +
+      (c.jobTitle || "") + "»" +
+      (num(offerSalary) ? " براتب شهري " + money(offerSalary) : "") + ".\n" +
+      "من فضلك رد علينا بالقبول أو الرفض، ولو عندك أي استفسار إحنا موجودين.",
+    apology: "أهلاً " + first + "، شكراً لاهتمامك بوظيفة «" + (c.jobTitle || "") + "» في " + company +
+      " ولوقتك في التقديم والمقابلة.\nبعد مراجعة الطلبات اخترنا مرشح تاني المرة دي، " +
+      "ويسعدنا نحتفظ ببياناتك لفرص قادمة مناسبة. نتمنالك كل التوفيق."
+  };
+}
+var WA_LABELS = { invite:"دعوة مقابلة", confirm:"تأكيد ميعاد", followup:"متابعة رد",
+                  offer:"عرض عمل", apology:"اعتذار مهذب" };
+
+function openCandidateEditor(c){
+  var job = jobById(c.jobId);
+  var details = [
+    ["الموبايل", '<span class="ltr">' + esc(c.phone) + "</span>"],
+    ["الإيميل", c.email ? '<span class="ltr">' + esc(c.email) + "</span>" : "—"],
+    ["المدينة / المنطقة", esc(c.city || "—")],
+    ["سنوات الخبرة", c.experienceYears === "" || c.experienceYears == null ? "—" : esc(c.experienceYears)],
+    ["الراتب الحالي", money(c.currentSalary)],
+    ["الراتب المتوقع", money(c.expectedSalary)],
+    ["المؤهل الدراسي", esc(c.education || "—")],
+    ["سنة التخرج", esc(c.graduationYear || "—")],
+    ["الموقف من التجنيد", esc(c.militaryStatus || "—")],
+    ["السن", esc(c.age || "—")],
+    ["فترة الإشعار", esc(c.noticePeriod || "—")],
+    ["متاح للبدء من", c.availableStart ? fmtDate(c.availableStart) : "—"],
+    ["مصدر الإعلان", esc(c.source || "—")],
+    ["المهارات", esc(c.skills || "—")],
+    ["في المرحلة منذ", stageAgeDays(c) + " يوم"],
+    ["تاريخ التقديم", fmtDate(c.createdAt)]
+  ];
+  if(job && job.customQuestion){
+    details.push(["إجابة السؤال المخصص", esc(c.customAnswer || "—")]);
+  } else if(c.customAnswer){
+    details.push(["إجابة السؤال المخصص", esc(c.customAnswer)]);
+  }
+  var cvHTML = "—";
+  if(c.cvUrl && safeUrl(c.cvUrl)){
+    cvHTML = '<a href="' + esc(safeUrl(c.cvUrl)) + '" target="_blank" rel="noopener">فتح رابط السيرة الذاتية</a>';
+  } else if(c.cvUrl){
+    cvHTML = esc(c.cvUrl);
+  }
+  if(c.cvFileName) cvHTML = (c.cvUrl ? cvHTML + "<br>" : "") + "📄 " + esc(c.cvFileName);
+  details.push(["السيرة الذاتية (CV)", cvHTML]);
+
+  var scoresHTML = SCORE_FIELDS.map(function(f){
+    var val = num(c[f[0]]);
+    var btns = [0,1,2,3,4,5].map(function(n){
+      return '<button type="button" class="score-btn" data-action="score" data-field="' + f[0] +
+        '" data-value="' + n + '" aria-pressed="' + (val === n) + '" aria-label="' + f[1] + " " + n + '">' + n + "</button>";
+    }).join("");
+    return '<div class="score-row"><span>' + f[1] + ' <span class="muted small-text">(من 5)</span></span>' +
+      '<span class="score-btns">' + btns + "</span>" +
+      '<input type="hidden" name="' + f[0] + '" value="' + val + '" /></div>';
+  }).join("");
+
+  var candLogs = state.logs.filter(function(l){ return l.candidateId === c.id; })
+    .sort(function(a,b){ return new Date(b.createdAt) - new Date(a.createdAt); });
+  var logsHTML = candLogs.length ? candLogs.map(function(l){
+    return '<div class="log-item"><div class="log-dot" aria-hidden="true">•</div><div>' +
+      '<span class="badge">' + esc(LOG_TYPE[l.type] || l.type) + "</span> " + esc(l.note) +
+      '<div class="when">' + fmtDateTime(l.createdAt) + "</div></div></div>";
+  }).join("") : '<p class="muted small-text">لسه مفيش سجلات للمرشح ده.</p>';
+
+  openModal(
+    '<div class="modal-head"><div class="cand-head"><div class="avatar" aria-hidden="true">' +
+      esc((c.name || "؟").trim().charAt(0)) + "</div><div><h2>" + esc(c.name) + "</h2>" +
+      '<div class="muted small-text">' + esc(c.jobTitle || "") + " · " + stageBadge(c.stage) +
+      (avgScore(c) ? " · " + starsHTML(avgScore(c)) : "") + "</div></div></div>" +
+      '<span class="spacer" style="flex:1"></span>' +
+      '<button class="icon-btn" data-action="close-modal" aria-label="إغلاق">✕</button></div>' +
+
+    '<div class="form-section">بيانات التقديم</div>' +
+    '<div class="detail-grid">' + details.map(function(d){
+      return '<div><div class="k">' + d[0] + '</div><div class="v">' + d[1] + "</div></div>";
+    }).join("") + "</div>" +
+
+    '<form id="candForm"><input type="hidden" name="id" value="' + esc(c.id) + '" />' +
+    '<div class="form-section">المتابعة والحالة</div>' +
+    '<div class="form-grid">' +
+      field("المرحلة الحالية", selectInput("stage", STAGES, c.stage)) +
+      field("محاولات الاتصال",
+        '<div class="attempts-row"><input type="number" name="contactAttempts" id="attemptsInput" min="0" step="1" value="' +
+        num(c.contactAttempts) + '" /><button type="button" class="btn" data-action="add-attempt">+ محاولة</button></div>',
+        false, "بعد 3 محاولات بدون رد صنّفه «مردش».") +
+      field("ميعاد المقابلة",
+        '<input type="datetime-local" name="interviewAt" id="interviewInput" value="' + toLocalInput(c.interviewAt) + '" />') +
+      field("المحاور", textInput("interviewer", c.interviewer, 'placeholder="اسم من سيجري المقابلة"')) +
+      field("السبب (نوشو / رفض عرض / رفض / انسحاب)",
+        '<select name="reason" id="reasonSelect">' + reasonOptions(c.stage, c.reason) + "</select>") +
+      field("سبب آخر (لو اخترت «أخرى»)", textInput("reasonOther", "", 'placeholder="اكتب السبب"')) +
+    "</div>" +
+
+    '<div class="form-section">الفرز والوسوم ومخزون المواهب</div>' +
+    '<div class="form-grid">' +
+      field("درجة الفرز الأولي (0-100)",
+        '<input type="number" name="screeningScore" min="0" max="100" value="' + esc(c.screeningScore == null ? "" : c.screeningScore) + '" />',
+        false, "درجة موحدة للمقارنة السريعة: مطابقة المتطلبات + خبرة + راتب + إتاحة.") +
+      field("الوسوم (افصل بفاصلة)", textInput("tags", c.tags || "", 'placeholder="مثال: Excel قوي، متاح فوراً"')) +
+      field("المهارات", textInput("skills", c.skills || "", 'placeholder="مثال: Odoo, Excel"'), true) +
+      field("ملاحظات الفرز", '<textarea name="screeningNotes">' + esc(c.screeningNotes || "") + "</textarea>", true) +
+      '<div class="field"><label>مخزون المواهب</label><label class="check-item">' +
+        '<input type="checkbox" name="talentPool" value="نعم"' +
+        ((c.talentPool === true || c.talentPool === "true" || c.talentPool === "نعم") ? " checked" : "") +
+        " /> احتفظ به لفرص قادمة</label></div>" +
+    "</div>" +
+
+    '<div class="form-section">بطاقة تقييم المقابلة المنظمة (من 5)</div>' +
+    '<p class="muted small-text">قيّم كل كفاءة بنفس المعيار لكل المرشحين، واكتب دليلًا قصيرًا في الملاحظات بدل انطباع عام.</p>' +
+    (job && job.competencies ? '<p class="small-text">كفاءات هذه الوظيفة: <strong>' + esc(job.competencies) + "</strong></p>" : "") +
+    scoresHTML +
+    '<div class="form-grid" style="margin-top:12px">' +
+      field("التوصية النهائية", selectInput("recommendation",
+        [["","— بدون توصية —"],["strong_hire","تعيين بقوة"],["hire","تعيين"],["hold","احتياطي / انتظار"],["no_hire","عدم تعيين"]],
+        c.recommendation || "")) +
+      field("ملاحظات التقييم والأدلة", '<textarea name="evaluationNotes" placeholder="مثال: شرح تسوية بنكية كاملة بدقة؛ يحتاج تطوير في التقارير">' + esc(c.evaluationNotes) + "</textarea>", true) +
+    "</div>" +
+
+    '<div class="form-section">العرض الوظيفي</div>' +
+    '<div class="form-grid">' +
+      field("راتب العرض (ج.م.)",
+        '<input type="number" name="offerSalary" id="offerSalaryInput" min="0" step="100" value="' + esc(c.offerSalary) + '" />') +
+      field("تاريخ إرسال العرض",
+        '<input type="date" name="offerSentAt" value="' + esc(toLocalDate(c.offerSentAt)) + '" />') +
+      field("حالة العرض", selectInput("offerStatus",
+        [["","— لا يوجد عرض —"],["sent","مرسل – في الانتظار"],["accepted","مقبول"],["rejected","مرفوض"],["expired","منتهي"]],
+        c.offerStatus)) +
+      field("اعتماد العرض", selectInput("offerApprovalStatus",
+        [["","—"],["pending","بانتظار الاعتماد"],["approved","معتمد"],["rejected","مرفوض"]],
+        c.offerApprovalStatus || "")) +
+      field("اعتمد بواسطة", textInput("offerApprovedBy", c.offerApprovedBy || "")) +
+    "</div>" +
+
+    '<div class="form-section">التهيئة بعد التعيين (Onboarding)</div>' +
+    '<div class="form-grid">' +
+      field("جودة التعيين بعد 90 يومًا (1-5)",
+        '<input type="number" name="quality90" min="1" max="5" step="1" value="' + esc(c.quality90 == null ? "" : c.quality90) + '" />',
+        false, "تقييم المدير بعد 90 يومًا لربط قرار التوظيف بالنتيجة الفعلية.") +
+      field("مستمر بعد 90 يومًا؟", selectInput("retained90",
+        [["","— غير معروف بعد —"],["yes","نعم، مستمر"],["no","لا، ترك العمل"]], c.retained90 || "")) +
+      field("حالة التهيئة", selectInput("onboardingStatus",
+        [["","— لم تبدأ —"],["in_progress","جارية"],["done","اكتملت"]], c.onboardingStatus || "")) +
+    "</div>" +
+    '<div class="check-grid" style="margin-top:10px">' +
+      ONBOARDING_ITEMS.map(function(item){
+        var done = splitList(c.onboardingChecklist).indexOf(item) >= 0;
+        return '<label class="check-item"><input type="checkbox" name="onboardingItem" value="' + esc(item) + '"' +
+          (done ? " checked" : "") + " /> " + esc(item) + "</label>";
+      }).join("") +
+    "</div>" +
+
+    '<div class="form-section">رسائل واتساب جاهزة</div>' +
+    '<div class="form-grid">' +
+      field("القالب", '<select id="waTemplate">' + Object.keys(WA_LABELS).map(function(k){
+        return '<option value="' + k + '">' + WA_LABELS[k] + "</option>";
+      }).join("") + "</select>") +
+      '<div class="field"><label>&nbsp;</label><div style="display:flex;gap:8px;flex-wrap:wrap">' +
+        '<button type="button" class="btn wa" data-action="wa-open" data-id="' + esc(c.id) + '">فتح واتساب</button>' +
+        '<button type="button" class="btn" data-action="wa-copy">نسخ الرسالة</button></div></div>' +
+      field("نص الرسالة", '<textarea id="waPreview" class="wa-preview"></textarea>', true) +
+    "</div>" +
+
+    '<div class="form-section">ملاحظات ومتابعة جديدة</div>' +
+    '<div class="form-grid">' +
+      field("ملاحظات عامة", '<textarea name="notes">' + esc(c.notes) + "</textarea>", true) +
+      field("إضافة متابعة للسجل", '<textarea name="logNote" placeholder="مثال: اتصلت بيه النهارده وقال هيأكد بكرة"></textarea>',
+        true, "هتتسجل في سجل المتابعات بتاريخ النهارده عند الحفظ.") +
+    "</div>" +
+
+    '<div class="modal-foot">' +
+      '<button type="button" class="btn danger" data-action="delete-candidate" data-id="' + esc(c.id) + '">حذف المرشح</button>' +
+      '<span class="spacer"></span>' +
+      '<button type="button" class="btn" data-action="close-modal">إلغاء</button>' +
+      '<button type="submit" class="btn primary" id="candSaveBtn">حفظ التعديلات</button>' +
+    "</div></form>" +
+
+    '<div class="form-section">سجل المرشح</div>' + logsHTML);
+
+  function refreshWa(){
+    var key = document.getElementById("waTemplate").value;
+    var interviewVal = document.getElementById("interviewInput").value;
+    var offerVal = document.getElementById("offerSalaryInput").value;
+    document.getElementById("waPreview").value =
+      waTemplates(c, interviewVal ? new Date(interviewVal).toISOString() : c.interviewAt, offerVal)[key];
+  }
+  document.getElementById("waTemplate").addEventListener("change", refreshWa);
+  document.getElementById("interviewInput").addEventListener("change", refreshWa);
+  document.getElementById("offerSalaryInput").addEventListener("input", refreshWa);
+  refreshWa();
+
+  var stageSelect = document.querySelector('#candForm select[name="stage"]');
+  stageSelect.addEventListener("change", function(){
+    var list = REASONS[stageSelect.value] || [];
+    var current = document.getElementById("reasonSelect").value;
+    document.getElementById("reasonSelect").innerHTML =
+      reasonOptions(stageSelect.value, list.indexOf(current) >= 0 ? current : "");
+  });
+
+  document.getElementById("candForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var fd = new FormData(ev.target);
+    var reason = fd.get("reason");
+    if(reason === "أخرى" && String(fd.get("reasonOther")).trim()) reason = String(fd.get("reasonOther")).trim();
+    var updated = {};
+    for(var k in c) updated[k] = c[k];
+    updated.stage = fd.get("stage");
+    updated.contactAttempts = num(fd.get("contactAttempts"));
+    updated.interviewAt = fd.get("interviewAt") ? new Date(fd.get("interviewAt")).toISOString() : "";
+    updated.interviewer = String(fd.get("interviewer")).trim();
+    updated.reason = reason || "";
+    SCORE_FIELDS.forEach(function(f){ updated[f[0]] = num(fd.get(f[0])); });
+    updated.evaluationNotes = String(fd.get("evaluationNotes")).trim();
+    updated.offerSalary = fd.get("offerSalary") === "" ? "" : num(fd.get("offerSalary"));
+    updated.offerSentAt = fd.get("offerSentAt") || "";
+    updated.offerStatus = fd.get("offerStatus") || "";
+    updated.notes = String(fd.get("notes")).trim();
+    updated.screeningScore = fd.get("screeningScore") === "" || fd.get("screeningScore") == null ? "" : Math.max(0, Math.min(100, num(fd.get("screeningScore"))));
+    updated.tags = String(fd.get("tags") || "").trim();
+    updated.skills = String(fd.get("skills") || "").trim();
+    updated.screeningNotes = String(fd.get("screeningNotes") || "").trim();
+    updated.talentPool = fd.get("talentPool") ? "نعم" : "";
+    updated.recommendation = fd.get("recommendation") || "";
+    updated.offerApprovalStatus = fd.get("offerApprovalStatus") || "";
+    updated.offerApprovedBy = String(fd.get("offerApprovedBy") || "").trim();
+    updated.onboardingStatus = fd.get("onboardingStatus") || "";
+    updated.quality90 = fd.get("quality90") === "" || fd.get("quality90") == null ? "" : Math.max(1, Math.min(5, num(fd.get("quality90"))));
+    updated.retained90 = fd.get("retained90") || "";
+    updated.onboardingChecklist = fd.getAll("onboardingItem").join(",");
+    if(updated.stage === "hired" && !updated.onboardingStatus) updated.onboardingStatus = "in_progress";
+    /* حالة التهيئة تُحسم في candidateInvariants */
+    var gate = offerGateError(updated, c);
+    if(gate){ toast(gate); return; }
+    candidateInvariants(updated, c);
+    if(updated.stage === "interview_scheduled" && !updated.interviewAt){
+      toast("حدّد ميعاد المقابلة قبل الحفظ، أو غيّر المرحلة.");
+      var iv = document.getElementById("interviewInput");
+      if(iv) iv.focus();
+      return;
+    }
+    var btn = document.getElementById("candSaveBtn");
+    btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> جاري الحفظ…';
+    api({ action:"saveCandidate", pin:state.pin, candidate:updated, expectedUpdatedAt:c.updatedAt || "",
+          logNote:String(fd.get("logNote")).trim() }).then(function(res){
+      if(res.ok){
+        closeModal(); toast("اتحفظ ملف المرشح");
+        reloadAdmin().then(renderDashboard);
+      } else {
+        btn.disabled = false; btn.textContent = "حفظ التعديلات";
+        toast(res.error || "حصلت مشكلة أثناء الحفظ");
+      }
+    });
+  });
+}
+
+/* =====================================================================
+   تصدير CSV (BOM عشان العربي يفتح صح في Excel)
+   ===================================================================== */
+function downloadCSV(filename, headers, rows){
+  function cell(v){
+    var s = String(v == null ? "" : v);
+    /* رقم موبايل بصفر في الأول: صيغة نصية عشان Excel ما يضيّعش الصفر */
+    if(/^0\d{9,}$/.test(s)) return '="' + s + '"';
+    /* حماية من حقن الصيغ: أي خلية تبدأ بـ = + - @ أو تاب/سطر جديد */
+    if(/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  var csv = "\uFEFF" + [headers].concat(rows).map(function(r){
+    return r.map(cell).join(",");
+  }).join("\r\n");
+  var blob = new Blob([csv], { type:"text/csv;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  toast("تم تصدير " + filename);
+}
+function exportJobsCSV(){
+  downloadCSV("jobs.csv",
+    ["المعرف","المسمى","القسم","المكان","النوع","العدد المطلوب","الراتب من","الراتب إلى","ملاحظة الراتب","الحالة","الأولوية","مدير التوظيف","التاريخ المستهدف","حالة الاعتماد","الوصف","المتطلبات","السؤال المخصص","تاريخ الإنشاء"],
+    state.jobs.map(function(j){
+      return [j.id,j.title,j.department,j.location,j.type,j.headcount,j.salaryMin,j.salaryMax,
+        j.salaryNote,JOB_STATUS[j.status] || j.status,PRIORITY[j.priority] || j.priority || "",j.hiringManager || "",
+        j.targetDate || "",APPROVAL[j.approvalStatus] || j.approvalStatus || "معتمدة",
+        j.description,j.requirements,j.customQuestion,j.createdAt];
+    }));
+}
+function exportCandidatesCSV(list, filename){
+  downloadCSV(filename || "candidates.csv",
+    ["المعرف","الاسم","الموبايل","الإيميل","الوظيفة","المدينة","سنوات الخبرة","الراتب الحالي","الراتب المتوقع",
+     "المصدر","المؤهل","سنة التخرج","التجنيد","السن","فترة الإشعار","متاح من","إجابة السؤال المخصص",
+     "رابط CV","ملف CV","المرحلة","محاولات الاتصال","ميعاد المقابلة","المحاور",
+     "المهارات","الوسوم","درجة الفرز","ملاحظات الفرز","مخزون المواهب","أيام في المرحلة",
+     "تقييم فني","تقييم تواصل","تقييم خبرة","تقييم ثقافة","حل المشكلات","الدافعية","التوصية","ملاحظات التقييم",
+     "راتب العرض","تاريخ العرض","حالة العرض","اعتماد العرض","اعتمد بواسطة","حالة التهيئة","قائمة التهيئة","جودة 90 يوم","مستمر 90 يوم","السبب","ملاحظات","تاريخ التقديم"],
+    (list || state.candidates).map(function(c){
+      return [c.id,c.name,c.phone,c.email,c.jobTitle,c.city,c.experienceYears,c.currentSalary,c.expectedSalary,
+        c.source,c.education,c.graduationYear,c.militaryStatus,c.age,c.noticePeriod,c.availableStart,c.customAnswer,
+        c.cvUrl,c.cvFileName,STAGE_LABEL[c.stage] || c.stage,c.contactAttempts,c.interviewAt,c.interviewer,
+        c.skills || "",c.tags || "",c.screeningScore == null ? "" : c.screeningScore,c.screeningNotes || "",
+        c.talentPool || "",stageAgeDays(c),
+        c.scoreTechnical,c.scoreCommunication,c.scoreExperience,c.scoreCulture,
+        c.scoreProblemSolving || "",c.scoreMotivation || "",RECOMMENDATION[c.recommendation || ""] || c.recommendation || "",
+        c.evaluationNotes,
+        c.offerSalary,c.offerSentAt,OFFER_STATUS[c.offerStatus] || c.offerStatus,
+        OFFER_APPROVAL[c.offerApprovalStatus || ""] || "",c.offerApprovedBy || "",
+        c.onboardingStatus || "",c.onboardingChecklist || "",c.quality90 == null ? "" : c.quality90,c.retained90 || "",c.reason,c.notes,c.createdAt];
+    }));
+}
+function exportOffersCSV(){
+  exportCandidatesCSV(state.candidates.filter(hasOffer), "offers.csv");
+}
+function exportLogsCSV(){
+  downloadCSV("logs.csv",
+    ["المعرف","المرشح","معرف المرشح","النوع","الملاحظة","التاريخ"],
+    state.logs.map(function(l){
+      return [l.id,l.candidateName,l.candidateId,LOG_TYPE[l.type] || l.type,l.note,l.createdAt];
+    }));
+}
+
+/* =====================================================================
+   صفحة التقديم العامة (apply.html)
+   ===================================================================== */
+function showApplyError(msg){
+  /* خطأ داخل نفس الصفحة من غير إعادة رسم، عشان بيانات النموذج ما تضيعش */
+  state.applyError = msg;
+  var box = document.querySelector("#applyView .error-box");
+  if(!box){
+    var form = document.getElementById("applyForm");
+    if(form){
+      box = document.createElement("div");
+      box.className = "error-box";
+      box.setAttribute("role", "alert");
+      form.parentNode.insertBefore(box, form);
+    }
+  }
+  if(box){
+    box.textContent = msg;
+    box.scrollIntoView({ behavior:"smooth", block:"center" });
+  }
+}
+function snapshotApplyForm(){
+  var form = document.getElementById("applyForm");
+  if(!form) return;
+  var data = {};
+  form.querySelectorAll("[name]").forEach(function(f){ data[f.name] = f.value; });
+  state.applyFormCache = data;
+  var label = document.getElementById("cvFileLabel");
+  if(label && state.cvFileData) state.cvFileLabel = label.textContent;
+}
+function restoreApplyForm(){
+  if(!state.applyFormCache) return;
+  var form = document.getElementById("applyForm");
+  if(!form) return;
+  Object.keys(state.applyFormCache).forEach(function(name){
+    var f = form.querySelector('[name="' + name + '"]');
+    if(f) f.value = state.applyFormCache[name];
+  });
+  if(state.cvFileData && state.cvFileLabel){
+    var label = document.getElementById("cvFileLabel");
+    if(label) label.textContent = state.cvFileLabel;
+  }
+}
+function readCvFile(file){
+  return new Promise(function(resolve, reject){
+    var reader = new FileReader();
+    reader.onload = function(){
+      var result = String(reader.result || "");
+      resolve({
+        name:file.name, size:file.size,
+        mimeType:file.type || "application/octet-stream",
+        base64:result.indexOf(",") >= 0 ? result.split(",")[1] : result
+      });
+    };
+    reader.onerror = function(){ reject(new Error("read")); };
+    reader.readAsDataURL(file);
+  });
+}
+function showApply(jobId){
+  document.getElementById("loginView").classList.add("hidden");
+  document.getElementById("dashboardView").classList.add("hidden");
+  var el = document.getElementById("applyView");
+  el.classList.remove("hidden");
+  state.applyDone = null; state.applyError = ""; state.cvFileData = null;
+  state.applyFormCache = null; state.cvFileLabel = ""; state.applyJobUnavailable = false;
+  el.innerHTML = '<div class="loading-box"><span class="spinner dark"></span><p>جاري تحميل الوظائف المتاحة…</p></div>';
+  api({ action:"publicJobs" }).then(function(res){
+    if(!res.ok){
+      el.innerHTML = '<main class="wrap" style="padding-top:32px"><div class="error-box" role="alert">' +
+        esc(res.error || "تعذّر تحميل الوظائف.") + "</div></main>";
+      return;
+    }
+    state.applyJobs = res.jobs || [];
+    if(jobId && !state.applyJobs.some(function(j){ return j.id === jobId; })){
+      /* رابط وظيفة مقفولة/غير موجودة: ما نختارش وظيفة تانية من نفسنا */
+      state.applyJobUnavailable = true;
+      state.applyJobId = "";
+    } else {
+      state.applyJobUnavailable = false;
+      state.applyJobId = jobId || (state.applyJobs[0] ? state.applyJobs[0].id : "");
+    }
+    renderApply();
+  });
+}
+function renderApply(){
+  var el = document.getElementById("applyView");
+  var hero = '<div class="apply-hero"><h1>' + esc(CONFIG.companyName) + "</h1>" +
+    "<p>اختر الوظيفة المناسبة واملأ بياناتك، وهنراجع طلبك ونتواصل معاك في أقرب وقت.</p>" +
+    (DEMO ? '<p><span class="demo-badge">وضع تجريبي</span></p>' : "") + "</div>";
+
+  if(state.applyDone){
+    el.innerHTML = hero + '<main class="wrap" style="padding-top:24px"><section class="panel success-screen">' +
+      '<div class="success-ico" aria-hidden="true">✓</div>' +
+      "<h2>تم استلام طلبك بنجاح</h2>" +
+      '<p class="muted">شكراً لتقديمك على وظيفة «' + esc(state.applyDone.jobTitle) +
+      '». هنراجع بياناتك ونتواصل معاك لو كنت من المرشحين للمقابلة.</p>' +
+      '<div class="ref-id">رقم الطلب: ' + esc(state.applyDone.id) + "</div>" +
+      '<p style="margin-top:20px"><button class="btn" data-action="apply-again">التقديم على وظيفة تانية</button></p>' +
+      "</section></main>";
+    window.scrollTo(0,0);
+    return;
+  }
+
+  if(state.applyJobUnavailable){
+    el.innerHTML = hero + '<main class="wrap" style="padding-top:24px">' +
+      '<div class="empty"><strong>هذه الوظيفة غير متاحة حاليًا</strong>' +
+      'يمكن تكون اتقفلت أو اكتمل العدد المطلوب ليها.' +
+      (state.applyJobs.length
+        ? '<p style="margin-top:16px"><button class="btn primary" data-action="apply-all-jobs">عرض كل الوظائف المتاحة</button></p>'
+        : "") +
+      "</div></main>";
+    window.scrollTo(0,0);
+    return;
+  }
+
+  if(!state.applyJobs.length){
+    el.innerHTML = hero + '<main class="wrap" style="padding-top:24px">' +
+      '<div class="empty"><strong>مفيش وظائف متاحة حالياً</strong>تابعنا قريب، هنعلن عن فرص جديدة.</div></main>';
+    return;
+  }
+
+  var jobCards = state.applyJobs.map(function(j){
+    return '<button type="button" class="apply-job" data-action="pick-job" data-id="' + esc(j.id) +
+      '" aria-pressed="' + (state.applyJobId === j.id) + '">' +
+      "<h3>" + esc(j.title) + "</h3>" +
+      '<span class="meta"><span>' + esc(j.department || "") + "</span><span>" + esc(j.location || "") +
+      "</span><span>" + esc(j.type || "") + "</span></span>" +
+      '<span class="salary">' + salaryRange(j) + "</span></button>";
+  }).join("");
+
+  var job = state.applyJobs.filter(function(j){ return j.id === state.applyJobId; })[0];
+  var details = "";
+  if(job && (job.description || job.requirements)){
+    details = '<div class="job-details">' +
+      (job.description ? "<h3>وصف الوظيفة</h3>" + esc(job.description) + "\n\n" : "") +
+      (job.requirements ? "<h3>المتطلبات</h3>" + esc(job.requirements) : "") + "</div>";
+  }
+
+  function sel(name, options, placeholder){
+    return '<select name="' + name + '"><option value="">' + placeholder + "</option>" +
+      options.map(function(o){ return '<option value="' + esc(o) + '">' + esc(o) + "</option>"; }).join("") + "</select>";
+  }
+
+  el.innerHTML = hero + '<main class="wrap" style="padding-top:24px">' +
+    '<h2 style="margin-bottom:12px">الوظائف المتاحة</h2>' +
+    '<div class="cards-grid">' + jobCards + "</div>" + details +
+    '<section class="panel" style="margin-top:20px">' +
+      "<h2>نموذج التقديم" + (job ? " – " + esc(job.title) : "") + "</h2>" +
+      '<p class="sub">الحقول المعلّمة بـ <span class="req" style="color:var(--danger)">*</span> مطلوبة.</p>' +
+      (state.applyError ? '<div class="error-box" role="alert">' + esc(state.applyError) + "</div>" : "") +
+      '<form id="applyForm" novalidate>' +
+      '<div style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">' +
+      '<label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>' +
+      '<div class="form-section">البيانات الأساسية</div><div class="form-grid">' +
+        field('الاسم بالكامل <span class="req">*</span>', textInput("name","",'required autocomplete="name" placeholder="الاسم الثلاثي"')) +
+        field('رقم الموبايل (واتساب) <span class="req">*</span>',
+          '<input type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx" />') +
+        field("البريد الإلكتروني", '<input type="email" name="email" autocomplete="email" placeholder="name@example.com" />') +
+        field("المدينة / المنطقة", textInput("city","",'placeholder="مثال: مدينة نصر"')) +
+        field("السن", '<input type="number" name="age" min="16" max="80" />') +
+        field("عرفت عن الوظيفة منين؟", sel("source", SOURCES, "اختر المصدر")) +
+      "</div>" +
+      '<div class="form-section">المؤهل والخبرة</div><div class="form-grid">' +
+        field("المؤهل الدراسي", sel("education", EDUCATION, "اختر المؤهل")) +
+        field("سنة التخرج", '<input type="number" name="graduationYear" min="1950" max="' +
+          (new Date().getFullYear() + 1) + '" placeholder="2020" />') +
+        field("الموقف من التجنيد", sel("militaryStatus", MILITARY, "اختر الموقف")) +
+        field("سنوات الخبرة", '<input type="number" name="experienceYears" min="0" max="60" step="0.5" />') +
+        field("أهم مهاراتك (اختياري)", textInput("skills","",'placeholder="مثال: Excel, خدمة عملاء, Odoo"'), true,
+          "اكتب 3-5 مهارات مرتبطة بالوظيفة، وافصل بينها بفاصلة.") +
+      "</div>" +
+      '<div class="form-section">الراتب والإتاحة</div><div class="form-grid">' +
+        field("الراتب الحالي (ج.م.)", '<input type="number" name="currentSalary" min="0" step="100" />') +
+        field("الراتب المتوقع (ج.م.)", '<input type="number" name="expectedSalary" min="0" step="100" />') +
+        field("فترة الإشعار (Notice Period)", sel("noticePeriod", NOTICE, "اختر الفترة")) +
+        field("متاح للبدء من", '<input type="date" name="availableStart" />') +
+      "</div>" +
+      (job && job.customQuestion
+        ? '<div class="form-section">سؤال خاص بالوظيفة</div><div class="form-grid">' +
+          field(esc(job.customQuestion), '<textarea name="customAnswer"></textarea>', true) + "</div>"
+        : "") +
+      '<div class="form-section">السيرة الذاتية (CV)</div><div class="form-grid">' +
+        field("رفع ملف CV (PDF أو Word – حتى 5 ميجا)",
+          '<label class="file-drop"><input type="file" id="cvFileInput" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />' +
+          '<span id="cvFileLabel">📎 اضغط لاختيار ملف السيرة الذاتية</span></label>') +
+        field("أو رابط Google Drive / LinkedIn",
+          '<input type="url" name="cvUrl" placeholder="https://…" />') +
+      "</div>" +
+      '<button type="submit" class="btn primary" id="applySubmitBtn" style="width:100%;min-height:52px;font-size:17px;margin-top:22px"' +
+        (state.applyBusy ? " disabled" : "") + ">" +
+        (state.applyBusy ? '<span class="spinner"></span> جاري إرسال الطلب…' : "إرسال طلب التقديم") + "</button>" +
+      "</form></section>" +
+    '<p class="small-text muted" style="text-align:center;margin-top:18px">دخول الإدارة؟ <a href="index.html">لوحة التحكم</a></p>' +
+    "</main>";
+
+  var fileInput = document.getElementById("cvFileInput");
+  fileInput.addEventListener("change", function(){
+    var file = fileInput.files && fileInput.files[0];
+    var label = document.getElementById("cvFileLabel");
+    state.cvFileData = null; state.cvFileLabel = "";
+    if(!file){
+      if(label) label.textContent = "📎 اضغط لاختيار ملف السيرة الذاتية";
+      return;
+    }
+    var typeErr = validateCvFile({ name:file.name, mimeType:file.type });
+    if(typeErr){
+      fileInput.value = "";
+      if(label) label.textContent = "📎 اضغط لاختيار ملف السيرة الذاتية";
+      showApplyError(typeErr);
+      return;
+    }
+    if(file.size > 5 * 1024 * 1024){
+      fileInput.value = "";
+      if(label) label.textContent = "📎 اضغط لاختيار ملف السيرة الذاتية";
+      showApplyError("حجم ملف الـ CV أكبر من 5 ميجا. اختر ملف أصغر أو حط رابط Google Drive.");
+      return;
+    }
+    if(label) label.textContent = "⏳ جاري قراءة " + file.name + "…";
+    readCvFile(file).then(function(data){
+      state.cvFileData = data;
+      state.cvFileLabel = "📄 " + file.name + " (" + Math.max(1, Math.round(file.size/1024)) + " كيلوبايت)";
+      var l = document.getElementById("cvFileLabel");
+      if(l) l.textContent = state.cvFileLabel;
+    }, function(){
+      showApplyError("تعذّرت قراءة ملف الـ CV. جرّب تختاره تاني أو حط رابط Google Drive.");
+    });
+  });
+
+  document.getElementById("applyForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if(state.applyBusy) return;
+    var fd = new FormData(ev.target);
+    var name = String(fd.get("name") || "").trim();
+    var phone = String(fd.get("phone") || "").trim();
+    var email = String(fd.get("email") || "").trim();
+    if(!state.applyJobId) return showApplyError("اختر وظيفة الأول.");
+    if(name.length < 3) return showApplyError("من فضلك اكتب اسمك بالكامل.");
+    if(!validPhone(phone)) return showApplyError("رقم الموبايل غير صحيح. اكتبه بصيغة 01xxxxxxxxx.");
+    if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      return showApplyError("البريد الإلكتروني غير صحيح.");
+    }
+    var cvUrl = String(fd.get("cvUrl") || "").trim();
+    if(cvUrl && !/^https?:\/\//i.test(cvUrl)){
+      return showApplyError("رابط الـ CV لازم يبدأ بـ https://");
+    }
+
+    var candidate = {
+      jobId:state.applyJobId, name:name, phone:phone, email:email,
+      city:String(fd.get("city") || "").trim(),
+      experienceYears:fd.get("experienceYears") === "" ? "" : num(fd.get("experienceYears")),
+      expectedSalary:fd.get("expectedSalary") === "" ? "" : num(fd.get("expectedSalary")),
+      currentSalary:fd.get("currentSalary") === "" ? "" : num(fd.get("currentSalary")),
+      source:fd.get("source") || "", education:fd.get("education") || "",
+      graduationYear:fd.get("graduationYear") === "" ? "" : num(fd.get("graduationYear")),
+      militaryStatus:fd.get("militaryStatus") || "",
+      age:fd.get("age") === "" ? "" : num(fd.get("age")),
+      noticePeriod:fd.get("noticePeriod") || "",
+      availableStart:fd.get("availableStart") || "",
+      customAnswer:String(fd.get("customAnswer") || "").trim(),
+      skills:String(fd.get("skills") || "").trim(),
+      cvUrl:cvUrl, cvFileName:"",
+      website:String(fd.get("website") || "")
+    };
+    var rangeErr = validateRanges(candidate);
+    if(rangeErr) return showApplyError(rangeErr);
+
+    var file = fileInput.files && fileInput.files[0];
+    if(file){
+      var typeErr = validateCvFile({ name:file.name, mimeType:file.type });
+      if(typeErr) return showApplyError(typeErr);
+      if(file.size > 5 * 1024 * 1024){
+        return showApplyError("حجم ملف الـ CV أكبر من 5 ميجا. اختر ملف أصغر أو حط رابط Google Drive.");
+      }
+    }
+
+    state.applyBusy = true; state.applyError = "";
+    var oldBox = document.querySelector("#applyView .error-box");
+    if(oldBox) oldBox.remove();
+    var btn = document.getElementById("applySubmitBtn");
+    btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> جاري إرسال الطلب…';
+
+    function fail(msg){
+      /* خطأ من الخادم (تكرار مثلاً): النموذج يفضل زي ما هو ببياناته */
+      state.applyBusy = false;
+      btn.disabled = false; btn.textContent = "إرسال طلب التقديم";
+      showApplyError(msg);
+    }
+    function proceed(cvData){
+      candidate.cvFileName = cvData ? cvData.name : "";
+      api({ action:"apply", candidate:candidate, cvFile:cvData }).then(function(res){
+        if(res.ok){
+          state.applyBusy = false;
+          var j = state.applyJobs.filter(function(x){ return x.id === state.applyJobId; })[0];
+          state.applyDone = { id:res.id, jobTitle:j ? j.title : "" };
+          state.cvFileData = null; state.cvFileLabel = ""; state.applyFormCache = null;
+          renderApply();
+        } else {
+          fail(res.error || "حصلت مشكلة أثناء الإرسال. حاول تاني.");
+        }
+      });
+    }
+    /* اقرأ ملف الـ CV وقت الإرسال لو القراءة المسبقة لسه ما خلصتش،
+       عشان الملف ما يضيعش بصمت */
+    if(file && (!state.cvFileData || state.cvFileData.name !== file.name ||
+                state.cvFileData.size !== file.size)){
+      readCvFile(file).then(function(data){
+        state.cvFileData = data;
+        proceed(data);
+      }, function(){
+        fail("تعذّرت قراءة ملف الـ CV. جرّب تختاره تاني أو حط رابط Google Drive.");
+      });
+    } else {
+      proceed(state.cvFileData);
+    }
+  });
+  restoreApplyForm();
+}
+
+/* =====================================================================
+   الأحداث العامة والتوجيه
+   ===================================================================== */
+document.addEventListener("click", function(ev){
+  var overlay = ev.target.classList && ev.target.classList.contains("overlay");
+  if(overlay){ closeModal(); return; }
+  var el = ev.target.closest ? ev.target.closest("[data-action]") : null;
+  if(!el) return;
+  var action = el.getAttribute("data-action");
+  var id = el.getAttribute("data-id");
+
+  if(action === "tab"){ state.tab = el.getAttribute("data-tab"); renderDashboard(); }
+  else if(action === "kpi-stage"){
+    state.tab = "candidates"; state.candStage = el.getAttribute("data-stage"); renderDashboard();
+  }
+  else if(action === "copy-apply-link"){ copyText(applyLink(""), "اتنسخ رابط التقديم العام"); }
+  else if(action === "copy-job-link"){ copyText(applyLink(id), "اتنسخ رابط التقديم على الوظيفة"); }
+  else if(action === "refresh"){
+    el.disabled = true;
+    reloadAdmin().then(function(res){
+      renderDashboard();
+      toast(res.ok ? "اتحدّثت البيانات" : (res.error || "تعذّر التحديث"));
+    });
+  }
+  else if(action === "logout"){
+    state.pin = ""; state.loggedIn = false;
+    state.jobs = []; state.candidates = []; state.logs = [];
+    document.getElementById("dashboardView").classList.add("hidden");
+    document.getElementById("loginView").classList.remove("hidden");
+    renderLogin("");
+  }
+  else if(action === "new-job"){ openJobEditor(null); }
+  else if(action === "edit-job"){ openJobEditor(jobById(id)); }
+  else if(action === "job-candidates"){
+    state.tab = "candidates"; state.candJob = id; state.candStage = ""; renderDashboard();
+  }
+  else if(action === "delete-job"){
+    var job = jobById(id);
+    confirmDialog("حذف الوظيفة",
+      "هتحذف وظيفة «" + (job ? job.title : "") + "» نهائياً. المرشحون المرتبطين بيها هيفضلوا في السجلات. متأكد؟",
+      "حذف الوظيفة").then(function(yes){
+      if(!yes) return;
+      api({ action:"deleteJob", pin:state.pin, id:id }).then(function(res){
+        if(res.ok){ toast("اتحذفت الوظيفة"); reloadAdmin().then(renderDashboard); }
+        else toast(res.error || "تعذّر الحذف");
+      });
+    });
+  }
+  else if(action === "open-candidate"){
+    var c = candById(id);
+    if(c) openCandidateEditor(c);
+  }
+  else if(action === "delete-candidate"){
+    var cand = candById(id);
+    confirmDialog("حذف المرشح",
+      "هتحذف ملف «" + (cand ? cand.name : "") + "» نهائياً. متأكد؟", "حذف المرشح").then(function(yes){
+      if(!yes){ if(cand) openCandidateEditor(cand); return; }
+      api({ action:"deleteCandidate", pin:state.pin, id:id }).then(function(res){
+        if(res.ok){ closeModal(); toast("اتحذف المرشح"); reloadAdmin().then(renderDashboard); }
+        else toast(res.error || "تعذّر الحذف");
+      });
+    });
+  }
+  else if(action === "close-modal"){ closeModal(); }
+  else if(action === "add-attempt"){
+    var input = document.getElementById("attemptsInput");
+    if(input) input.value = num(input.value) + 1;
+  }
+  else if(action === "score"){
+    var fieldName = el.getAttribute("data-field");
+    var value = el.getAttribute("data-value");
+    var hidden = document.querySelector('#candForm input[name="' + fieldName + '"]');
+    if(hidden) hidden.value = value;
+    var btns = document.querySelectorAll('.score-btn[data-field="' + fieldName + '"]');
+    btns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-value") === value); });
+  }
+  else if(action === "wa-open"){
+    var cand2 = candById(id);
+    var text = document.getElementById("waPreview").value;
+    if(cand2) window.open("https://wa.me/" + normalizePhone(cand2.phone) +
+      "?text=" + encodeURIComponent(text), "_blank", "noopener");
+  }
+  else if(action === "wa-copy"){
+    copyText(document.getElementById("waPreview").value, "اتنسخت رسالة واتساب");
+  }
+  else if(action === "save-view"){
+    try{
+      localStorage.setItem("masar_saved_view", JSON.stringify({
+        search:state.candSearch, job:state.candJob, stage:state.candStage,
+        pool:state.candPool, minScreen:state.candMinScreen }));
+      toast("اتحفظ عرض الفلاتر الحالي");
+    }catch(e){ toast("تعذّر حفظ العرض في هذا المتصفح"); }
+  }
+  else if(action === "load-view"){
+    try{
+      var v = JSON.parse(localStorage.getItem("masar_saved_view") || "null");
+      if(!v){ toast("مفيش عرض محفوظ لسه"); return; }
+      state.candSearch = v.search || ""; state.candJob = v.job || "";
+      state.candStage = v.stage || ""; state.candPool = v.pool || "";
+      state.candMinScreen = v.minScreen || "";
+      renderDashboard(); toast("اتفتح العرض المحفوظ");
+    }catch(e){ toast("تعذّر فتح العرض المحفوظ"); }
+  }
+  else if(action === "export-jobs"){ exportJobsCSV(); }
+  else if(action === "export-candidates"){ exportCandidatesCSV(); }
+  else if(action === "export-offers"){ exportOffersCSV(); }
+  else if(action === "export-logs"){ exportLogsCSV(); }
+  else if(action === "pick-job"){
+    snapshotApplyForm();
+    state.applyJobId = id; state.applyError = "";
+    renderApply();
+  }
+  else if(action === "apply-all-jobs"){
+    state.applyJobUnavailable = false;
+    state.applyJobId = state.applyJobs[0] ? state.applyJobs[0].id : "";
+    renderApply();
+  }
+  else if(action === "apply-again"){
+    state.applyDone = null; state.applyError = "";
+    state.applyFormCache = null; state.cvFileData = null; state.cvFileLabel = "";
+    renderApply();
+  }
+});
+document.addEventListener("input", function(ev){
+  if(ev.target.id === "candSearch"){
+    state.candSearch = ev.target.value;
+    var pos = ev.target.selectionStart;
+    renderDashboard();
+    var again = document.getElementById("candSearch");
+    if(again){ again.focus(); again.setSelectionRange(pos, pos); }
+  }
+  else if(ev.target.id === "logSearch"){
+    state.logSearch = ev.target.value;
+    var pos2 = ev.target.selectionStart;
+    renderDashboard();
+    var again2 = document.getElementById("logSearch");
+    if(again2){ again2.focus(); again2.setSelectionRange(pos2, pos2); }
+  }
+});
+document.addEventListener("change", function(ev){
+  if(ev.target.id === "candJobFilter"){ state.candJob = ev.target.value; renderDashboard(); }
+  else if(ev.target.id === "candStageFilter"){ state.candStage = ev.target.value; renderDashboard(); }
+  else if(ev.target.id === "candPoolFilter"){ state.candPool = ev.target.value; renderDashboard(); }
+  else if(ev.target.id === "candMinScreen"){ state.candMinScreen = ev.target.value; renderDashboard(); }
+  else if(ev.target.getAttribute && ev.target.getAttribute("data-move-candidate")){
+    var cand = candById(ev.target.getAttribute("data-move-candidate"));
+    if(!cand) return;
+    var updated = {}; for(var k in cand) updated[k] = cand[k];
+    updated.stage = ev.target.value;
+    if(updated.stage === "interview_scheduled" && !updated.interviewAt){
+      toast("حدّد ميعاد المقابلة من ملف المرشح أولًا");
+      renderDashboard(); openCandidateEditor(cand); return;
+    }
+    var gate = offerGateError(updated, cand);
+    if(gate){ toast(gate); renderDashboard(); openCandidateEditor(cand); return; }
+    candidateInvariants(updated, cand);
+    ev.target.disabled = true;
+    api({ action:"saveCandidate", pin:state.pin, candidate:updated, expectedUpdatedAt:cand.updatedAt || "", logNote:"" }).then(function(res){
+      if(res.ok){ toast("اتنقل المرشح إلى «" + (STAGE_LABEL[updated.stage] || updated.stage) + "»"); reloadAdmin().then(renderDashboard); }
+      else { toast(res.error || "تعذّر نقل المرشح"); renderDashboard(); }
+    });
+  }
+});
+document.addEventListener("keydown", function(ev){
+  if(ev.key === "Escape") closeModal();
+});
+
+function route(){
+  var hash = location.hash || "";
+  if(window.MASAR_FORCE_APPLY || hash.indexOf("#apply") === 0){
+    var jobId = "";
+    var q = hash.indexOf("?job=");
+    function safeDecode(v){ try{ return decodeURIComponent(v); }catch(e){ return v; } }
+    if(q >= 0) jobId = safeDecode(hash.slice(q + 5).split("&")[0]);
+    if(!jobId && location.search){
+      var m = location.search.match(/[?&]job=([^&]+)/);
+      if(m) jobId = safeDecode(m[1]);
+    }
+    showApply(jobId);
+  } else if(state.loggedIn){
+    showDashboard();
+  } else if(EMBEDDED){
+    document.getElementById("applyView").classList.add("hidden");
+    document.getElementById("dashboardView").classList.add("hidden");
+    document.getElementById("loginView").classList.remove("hidden");
+    document.getElementById("loginView").innerHTML =
+      '<div class="login-shell"><div class="login-card"><p class="sub">جاري فتح منصة التوظيف بجلسة نظام HR…</p></div></div>';
+    api({ action:"adminData", pin: DEMO ? CONFIG.demoPin : "" }).then(function(res){
+      if(res.ok){
+        state.loggedIn = true;
+        state.jobs = res.jobs || []; state.candidates = res.candidates || []; state.logs = res.logs || [];
+        state.apiWarning = (!DEMO && res.schemaVersion !== 2)
+          ? "تنبيه: نسخة Apps Script المنشورة أقدم من الواجهة؛ حدّث Code.gs وأعد نشره حتى لا تضيع الحقول الجديدة." : "";
+        showDashboard();
+      } else {
+        renderLogin(res.error || "تعذّر فتح منصة التوظيف.");
+      }
+    });
+  } else {
+    document.getElementById("applyView").classList.add("hidden");
+    document.getElementById("dashboardView").classList.add("hidden");
+    document.getElementById("loginView").classList.remove("hidden");
+    renderLogin("");
+  }
+}
+window.addEventListener("hashchange", route);
+window.addEventListener("message", function(ev){
+  if(ev.origin === location.origin && ev.data && ev.data.type === "masar-refresh" && state.loggedIn){
+    reloadAdmin().then(function(res){ if(res.ok) renderDashboard(); });
+  }
+});
+route();
+</script>
+</body>
+</html>
